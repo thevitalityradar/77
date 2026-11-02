@@ -4,41 +4,15 @@
  */
 
 import https from 'node:https';
+import { SITE_URL } from './site-config.js';
+import { CANONICAL_ROUTES, getCanonicalUrl } from './routes-config.js';
 
 const HOST = '77-review.vercel.app';
 const KEY = 'b52a5a5e712e405d802997ad0f5579a7';
-const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
+const KEY_LOCATION = `${SITE_URL}/${KEY}.txt`;
 
-const URL_LIST = [
-  `https://${HOST}/`,
-  `https://${HOST}/review/phytomem-one-brain-memory-review`,
-  `https://${HOST}/review/prodentim-advanced-oral-probiotics-review`,
-  `https://${HOST}/review/audisoothe-ear-health-tinnitus-drops-review`,
-  `https://${HOST}/review/prostavive-prostate-health-vitality-review`,
-  `https://${HOST}/review/neuroserge-memory-focus-brain-health-review`,
-  `https://${HOST}/review/igenics-vision-breakthrough-eye-health-review`,
-  `https://${HOST}/article/brain-glucose-metabolism-saffron-berberine-cognitive-health`,
-  `https://${HOST}/article/oral-microbiome-probiotics-periodontal-health-science`,
-  `https://${HOST}/article/auditory-nerve-hyperactivity-cochlear-microcirculation-tinnitus`,
-  `https://${HOST}/article/prostate-cellular-health-nocturia-urinary-flow-science`,
-  `https://${HOST}/article/neuro-immune-microglia-synaptic-plasticity-science`,
-  `https://${HOST}/article/macular-carotenoids-retinal-photoreceptor-science`,
-  `https://${HOST}/category/health-wellness`,
-  `https://${HOST}/category/fitness-sports`,
-  `https://${HOST}/category/supplements-nutrition`,
-  `https://${HOST}/category/product-reviews-comparisons`,
-  `https://${HOST}/comparisons`,
-  `https://${HOST}/ingredients`,
-  `https://${HOST}/about`,
-  `https://${HOST}/editorial-policy`,
-  `https://${HOST}/methodology`,
-  `https://${HOST}/medical-review`,
-  `https://${HOST}/affiliate-disclosure`,
-  `https://${HOST}/corrections`,
-  `https://${HOST}/contact`,
-  `https://${HOST}/privacy`,
-  `https://${HOST}/terms`
-];
+const URL_LIST = CANONICAL_ROUTES.map(route => getCanonicalUrl(route.path));
+
 
 async function submitToIndexNow(endpointHost, endpointPath = '/indexnow') {
   return new Promise((resolve, reject) => {

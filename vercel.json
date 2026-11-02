@@ -2,42 +2,34 @@
   "buildCommand": "npm run build",
   "installCommand": "npm install --legacy-peer-deps",
   "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
-      "source": "/sitemap_index.xml",
+      "source": "/assets/(.*)",
       "headers": [
-        { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
-        { "key": "Content-Disposition", "value": "inline" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" }
       ]
     },
     {
       "source": "/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
         { "key": "Content-Disposition", "value": "inline" },
         { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
       ]
     },
     {
-      "source": "/BingSiteAuth.xml",
+      "source": "/sitemap_index.xml",
       "headers": [
-        { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
         { "key": "Content-Disposition", "value": "inline" },
-        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=86400" }
-      ]
-    },
-    {
-      "source": "/rss.xml",
-      "headers": [
-        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
-      ]
-    },
-    {
-      "source": "/atom.xml",
-      "headers": [
-        { "key": "Content-Type", "value": "application/atom+xml; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
       ]
     },
@@ -63,6 +55,13 @@
       ]
     },
     {
+      "source": "/BingSiteAuth.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=86400" }
+      ]
+    },
+    {
       "source": "/b52a5a5e712e405d802997ad0f5579a7.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
@@ -70,19 +69,27 @@
       ]
     },
     {
+      "source": "/rss.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
+      ]
+    },
+    {
+      "source": "/atom.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/atom+xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         { "key": "Content-Language", "value": "en-US" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         { "key": "X-Robots-Tag", "value": "all" }
       ]
-    }
-  ],
-  "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/((?!.*\\.(?:xml|txt|ico|png|svg|webp|jpg|jpeg|json|webmanifest|js|css|woff2?)$).*)",
-      "destination": "/index.html"
     }
   ]
 }

@@ -1,48 +1,7 @@
-# robots.txt for https://77-review.vercel.app/
-# Optimized for Google Search Console, Bing Webmaster Tools, and IndexNow
-
+# robots.txt for https://77-review.vercel.app
+# Strictly compliant with Google Search Essentials & Bing Webmaster Guidelines
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /*?*preview=true
+Disallow:
 
-# Bingbot & MSNbot Directives (Bing Webmaster Tools)
-User-agent: Bingbot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /*?*preview=true
-
-User-agent: msnbot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-
-User-agent: msnbot-media
-Allow: /
-Allow: /images/
-Allow: /products/
-
-User-agent: BingPreview
-Allow: /
-
-# Googlebot Directives
-User-agent: Googlebot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-
-User-agent: Googlebot-Image
-Allow: /images/
-Allow: /products/
-Allow: /logo*.png
-Allow: /logo.svg
-
-# Sitemaps and Feeds (Index, XML, TXT, RSS, ATOM)
-Sitemap: https://77-review.vercel.app/sitemap_index.xml
 Sitemap: https://77-review.vercel.app/sitemap.xml
-Sitemap: https://77-review.vercel.app/sitemap.txt
-Sitemap: https://77-review.vercel.app/urllist.txt
-Sitemap: https://77-review.vercel.app/rss.xml
-Sitemap: https://77-review.vercel.app/atom.xml

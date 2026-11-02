@@ -3,6 +3,7 @@ import { ArticleRecord, ProductRecord } from '../types';
 import { getCategoryById } from '../data/categories';
 import { AUTHORS, getAuthorById, getReviewerById } from '../data/authors';
 import { getPageMetadata } from '../data/metadataCatalog';
+import { SITE_URL } from '../constants/site';
 
 interface SEOHeadProps {
   currentPath: string;
@@ -12,7 +13,7 @@ interface SEOHeadProps {
   legalSlug?: string;
 }
 
-const BASE_URL = 'https://77-review.vercel.app';
+const BASE_URL = SITE_URL;
 const DEFAULT_IMAGE = `${BASE_URL}/logo-77review.png`;
 const DEFAULT_DESC = 'Independent health, fitness, and dietary supplement editorial publication delivering evidence-backed reviews, transparent comparisons, and scientific buying guides.';
 

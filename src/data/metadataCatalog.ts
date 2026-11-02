@@ -140,8 +140,52 @@ export const METADATA_CATALOG: Record<string, PageMetadata> = {
     category: 'Metabolic & Glycemic Health',
     ogType: 'product'
   },
+  '/review/the-pineal-guardian-brain-memory-pineal-review': {
+    path: '/review/the-pineal-guardian-brain-memory-pineal-review',
+    title: 'The Pineal Guardian Review: Pineal & Memory Drops (2026)',
+    h1: 'The Pineal Guardian Review: Clinical Pineal Gland & Memory Drops Evidence (2026)',
+    description:
+      'Independent clinical evaluation of The Pineal Guardian liquid drops. We audit Bacopa, Lion’s Mane, Tamarind fluoride excretion, $39 pricing, and 365-day ClickBank guarantee.',
+    keywords:
+      'The Pineal Guardian review, pineal gland drops, tamarind fluoride excretion, bacopa memory, lion’s mane neurogenesis, ClickBank guarantee',
+    category: 'Brain Health & Nootropics',
+    ogType: 'product'
+  },
+  '/review/spartamax-male-enhancement-gummies-review': {
+    path: '/review/spartamax-male-enhancement-gummies-review',
+    title: 'SpartaMax Review: Male Performance Gummies & Stamina (2026)',
+    h1: 'SpartaMax Review: Male Enhancement Gummies for Firmness, Stamina & Blood Flow (2026)',
+    description:
+      'Clinical evaluation of SpartaMax chewable black gummies. We analyze L-Arginine, Tongkat Ali, Beet Root nitrates, Epimedium icariin, pricing, and 365-day refund guarantee.',
+    keywords:
+      'SpartaMax review, male performance gummies, l-arginine cavernosal flow, tongkat ali free testosterone, epimedium icariin firmness, ClickBank male enhancement',
+    category: "Men's Health & Longevity",
+    ogType: 'product'
+  },
+  '/review/finessa-digestion-gut-liver-cleanse-review': {
+    path: '/review/finessa-digestion-gut-liver-cleanse-review',
+    title: 'Finessa Review: Digestion, Gut-Liver Axis & Bloating (2026)',
+    h1: 'Finessa Review: Clinical Gut-Liver Axis, Bile Flow & Bloating Relief Evidence (2026)',
+    description:
+      'Clinical evaluation of Finessa morning digestive drink powder. We analyze Dandelion, Silymarin, Artichoke, Cascara, 5B CFU probiotics, and 180-day refund guarantee.',
+    keywords:
+      'Finessa review, Finessa gut liver, digestive drink powder, dandelion root bile flow, silymarin liver cleanse, bloating relief, ClickBank digestion',
+    category: 'Digestive & Metabolic Health',
+    ogType: 'product'
+  },
+  '/review/java-burn-coffee-metabolism-weight-loss-review': {
+    path: '/review/java-burn-coffee-metabolism-weight-loss-review',
+    title: 'Java Burn Review: Coffee Metabolism & Fat Loss (2026)',
+    h1: 'Java Burn Review: Morning Coffee Ritual for Metabolism & Fat Oxidation (2026)',
+    description:
+      'Clinical evaluation of Java Burn morning coffee ritual drops. We analyze Green Tea EGCG, Chlorogenic Acid, L-Carnitine, L-Theanine, pricing, and 60-day refund guarantee.',
+    keywords:
+      'Java Burn review, Java Burn coffee metabolism, morning coffee ritual, green tea EGCG, chlorogenic acid fat oxidation, l-carnitine thermogenesis, ClickBank Java Burn',
+    category: 'Metabolic & Glycemic Health',
+    ogType: 'product'
+  },
 
-  // 6 Clinical Research Articles
+  // 10 Clinical Research Articles
   '/article/brain-glucose-metabolism-saffron-berberine-cognitive-health': {
     path: '/article/brain-glucose-metabolism-saffron-berberine-cognitive-health',
     title: 'Brain Glucose & Saffron: Clinical Cognitive Guide',
@@ -206,6 +250,50 @@ export const METADATA_CATALOG: Record<string, PageMetadata> = {
     keywords:
       'macular carotenoids retina, lutein zeaxanthin photoreceptors, MPOD eye density, blue light retinal protection',
     category: 'Ophthalmic Science',
+    ogType: 'article'
+  },
+  '/article/pineal-gland-calcification-fluoride-circadian-cognition-science': {
+    path: '/article/pineal-gland-calcification-fluoride-circadian-cognition-science',
+    title: 'Pineal Calcification & Fluoride: Clinical Science Guide',
+    h1: 'Pineal Gland Calcification, Fluoride Clearance & Circadian Cognitive Science',
+    description:
+      'Clinical research on epithalamic calcification, fluoride excretion trials with tamarind, and sublingual nootropics (Lion’s Mane, Bacopa) for memory and sleep.',
+    keywords:
+      'pineal gland calcification, fluoride clearance clinical trials, circadian cognition, epithalamus melatonin synthesis, tamarind fluoride excretion',
+    category: 'Neurobiology & Epithalamic Physiology',
+    ogType: 'article'
+  },
+  '/article/erectile-firmness-nitric-oxide-endothelial-male-vitality-science': {
+    path: '/article/erectile-firmness-nitric-oxide-endothelial-male-vitality-science',
+    title: 'Male Firmness & Nitric Oxide: Clinical Science Guide',
+    h1: 'Restoring Male Firmness & Stamina: Endothelial Nitric Oxide & Cavernosal Perfusion',
+    description:
+      'Clinical research on eNOS uncoupling, cavernosal smooth muscle cGMP signaling, Beet Root dietary nitrates, and Icariin PDE5 inhibition for male vitality.',
+    keywords:
+      'male firmness nitric oxide, cavernosal smooth muscle relaxation, eNOS uncoupling, dietary nitrates beet root, icariin cGMP signaling',
+    category: 'Andrology & Endothelial Vascular Physiology',
+    ogType: 'article'
+  },
+  '/article/gut-liver-axis-bile-flow-bloating-motility-science': {
+    path: '/article/gut-liver-axis-bile-flow-bloating-motility-science',
+    title: 'The Gut-Liver Axis & Bile Flow: Clinical Digestion Guide',
+    h1: 'The Gut-Liver Axis: Bile Synthesis, Intestinal Motility & Bloating Relief Science',
+    description:
+      'Clinical research on hepatic bile acid synthesis, migrating motor complex (MMC) motility, and multi-strain probiotics for bloating and gut transit time.',
+    keywords:
+      'gut liver axis, bile acid synthesis, enterohepatic circulation, migrating motor complex bloating, dandelion silymarin motility',
+    category: 'Gastroenterology & Hepato-Enteric Physiology',
+    ogType: 'article'
+  },
+  '/article/coffee-metabolic-synergy-chlorogenic-acid-fat-oxidation': {
+    path: '/article/coffee-metabolic-synergy-chlorogenic-acid-fat-oxidation',
+    title: 'Coffee Metabolic Synergy & Fat Oxidation: Clinical Guide',
+    h1: 'Coffee Metabolic Synergy: How Chlorogenic Acid, EGCG & Caffeine Upregulate Fat Oxidation',
+    description:
+      'Clinical research on caffeine-polyphenol thermogenesis, chlorogenic acid glucose blunting, L-carnitine mitochondrial shuttling, and L-theanine alpha waves.',
+    keywords:
+      'coffee metabolic synergy, chlorogenic acid fat oxidation, caffeine EGCG thermogenesis, l-carnitine mitochondrial shuttle, caffeine theanine synergy',
+    category: 'Metabolic Science & Cellular Bioenergetics',
     ogType: 'article'
   },
 
