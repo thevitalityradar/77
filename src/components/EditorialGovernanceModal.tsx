@@ -41,7 +41,7 @@ export const EditorialGovernanceModal: React.FC<EditorialGovernanceModalProps> =
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-800 font-semibold uppercase tracking-wider mb-1">
               <Shield className="w-4 h-4 text-emerald-700" />
-              <span>77 Review Editorial Governance Protocol</span>
+              <span>77 Reviews Editorial Governance Protocol</span>
             </div>
             <h2 id="governance-modal-title" className="text-xl font-serif font-bold text-stone-900">
               Content Quality & Verification Inspector

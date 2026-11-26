@@ -1,5 +1,5 @@
 /**
- * IndexNow automated submitter for 77 Review
+ * IndexNow automated submitter for 77 Reviews
  * Submits all pages to Bing & IndexNow search engines
  */
 
@@ -31,7 +31,7 @@ async function submitToIndexNow(endpointHost, endpointPath = '/indexnow') {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Content-Length': Buffer.byteLength(payload),
-        'User-Agent': '77Review-IndexNow-Client/1.0'
+        'User-Agent': '77Reviews-IndexNow-Client/1.0'
       }
     };
 

@@ -36,7 +36,7 @@ export const AffiliateDisclosureBanner: React.FC<AffiliateDisclosureBannerProps>
           <div className="flex items-start gap-2">
             <ShieldCheck className="w-3.5 h-3.5 text-stone-500 shrink-0 mt-0.5" />
             <p>
-              <strong className="text-stone-800">Zero Commission Bias:</strong> Product selections, laboratory test analyses, and rankings are governed solely by verified clinical trials, independent certificates of analysis, and transparent pricing. 77 Review writers and medical reviewers receive zero commission-based bonuses.
+              <strong className="text-stone-800">Zero Commission Bias:</strong> Product selections, laboratory test analyses, and rankings are governed solely by verified clinical trials, independent certificates of analysis, and transparent pricing. 77 Reviews writers and medical reviewers receive zero commission-based bonuses.
             </p>
           </div>
           <p className="pl-5 text-stone-500">

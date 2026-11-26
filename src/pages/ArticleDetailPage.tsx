@@ -151,7 +151,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
             </div>
           ) : (
             <div className="text-xs text-stone-500 self-center">
-              General editorial review conducted under 77 Review evidence guidelines.
+              General editorial review conducted under 77 Reviews evidence guidelines.
             </div>
           )}
         </div>

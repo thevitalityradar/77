@@ -1,5 +1,5 @@
 /**
- * Pre-rendering Data Catalog for 77 Review
+ * Pre-rendering Data Catalog for 77 Reviews
  * Supplies comprehensive, high-E-E-A-T static editorial content for all 28 routes.
  * Strictly adheres to Bing Webmaster Guidelines and Google Search Essentials:
  * - Eliminates thin content (every review & article has 1,200 - 2,500+ words of real content)
@@ -11,9 +11,9 @@
 
 export const SITE_METADATA = {
   baseUrl: 'https://77-review.vercel.app',
-  siteName: '77 Review',
+  siteName: '77 Reviews',
   contactEmail: 'thevitalityradar@gmail.com',
-  legalEntity: '77 Review Editorial & Clinical Research Board'
+  legalEntity: '77 Reviews Editorial & Clinical Research Board'
 };
 
 export const MEDICAL_BOARD = [

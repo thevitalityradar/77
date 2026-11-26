@@ -1,5 +1,5 @@
 /**
- * Centralized SEO & Editorial Metadata Catalog for 77 Review
+ * Centralized SEO & Editorial Metadata Catalog for 77 Reviews
  * Strictly optimized for Bing Webmaster Guidelines & Google Search Console:
  * - Titles: 35–65 characters
  * - Meta Descriptions: 120–160 characters (optimized at 135–155 chars)
@@ -20,8 +20,8 @@ export interface PageMetadata {
 export const METADATA_CATALOG: Record<string, PageMetadata> = {
   '/': {
     path: '/',
-    title: '77 Review – Evidence-Based Health & Supplement Reviews',
-    h1: '77 Review – Evidence-Aware Health, Fitness & Supplement Reviews',
+    title: '77 Reviews – Evidence-Based Health & Supplement Reviews',
+    h1: '77 Reviews – Evidence-Aware Health, Fitness & Supplement Reviews',
     description:
       'Independent health, fitness, and dietary supplement editorial publication delivering evidence-backed reviews, comparisons, and clinical buying guides.',
     keywords:
@@ -364,27 +364,27 @@ export const METADATA_CATALOG: Record<string, PageMetadata> = {
   // 9 Trust, Governance & Legal Pages
   '/about': {
     path: '/about',
-    title: 'About 77 Review: Editorial Standards & Mission',
-    h1: 'About 77 Review: Independent Scientific Health Editorial',
+    title: 'About 77 Reviews: Editorial Standards & Mission',
+    h1: 'About 77 Reviews: Independent Scientific Health Editorial',
     description:
-      'Learn about 77 Review, our independent editorial mission, clinical research standards, and commitment to evidence-based health consumer reporting.',
+      'Learn about 77 Reviews, our independent editorial mission, clinical research standards, and commitment to evidence-based health consumer reporting.',
     keywords:
-      'about 77 Review, independent health editorial mission, evidence-based supplement testing, editorial integrity',
+      'about 77 Reviews, independent health editorial mission, evidence-based supplement testing, editorial integrity',
     ogType: 'website'
   },
   '/editorial-policy': {
     path: '/editorial-policy',
-    title: 'Editorial Policy & Fact-Checking: 77 Review',
+    title: 'Editorial Policy & Fact-Checking: 77 Reviews',
     h1: 'Editorial Policy, Fact-Checking & Review Standards',
     description:
       'Our comprehensive editorial governance, PubMed citation protocol, fact-checking methodology, and medical review requirements for all publications.',
     keywords:
-      'editorial policy 77 Review, medical fact checking standards, pubmed citation requirements, editorial independence',
+      'editorial policy 77 Reviews, medical fact checking standards, pubmed citation requirements, editorial independence',
     ogType: 'website'
   },
   '/methodology': {
     path: '/methodology',
-    title: 'Clinical Review Methodology: 77 Review Standards',
+    title: 'Clinical Review Methodology: 77 Reviews Standards',
     h1: 'Scientific Review & Product Evaluation Methodology',
     description:
       'Our 5-tier evidence grading hierarchy, clinical trial scrutiny standards, laboratory purity audits, and formulation ranking methodology.',
@@ -397,14 +397,14 @@ export const METADATA_CATALOG: Record<string, PageMetadata> = {
     title: 'Medical Review Board: Certified Clinical Experts',
     h1: 'Medical Review Board & Clinical Research Council',
     description:
-      'Meet the physicians, pharmacologists, and registered dietitians who audit 77 Review content for clinical accuracy, safety, and contraindications.',
+      'Meet the physicians, pharmacologists, and registered dietitians who audit 77 Reviews content for clinical accuracy, safety, and contraindications.',
     keywords:
-      'medical review board 77 Review, clinical health experts, medical advisory council, physician review panel',
+      'medical review board 77 Reviews, clinical health experts, medical advisory council, physician review panel',
     ogType: 'website'
   },
   '/affiliate-disclosure': {
     path: '/affiliate-disclosure',
-    title: 'Affiliate & Commercial Disclosure: 77 Review',
+    title: 'Affiliate & Commercial Disclosure: 77 Reviews',
     h1: 'Affiliate Disclosure & Commercial Independence Policy',
     description:
       'Complete transparency regarding our affiliate partnerships, FTC compliance, commercial independence pledge, and editorial firewall policies.',
@@ -414,7 +414,7 @@ export const METADATA_CATALOG: Record<string, PageMetadata> = {
   },
   '/corrections': {
     path: '/corrections',
-    title: 'Corrections & Updates Policy: 77 Review',
+    title: 'Corrections & Updates Policy: 77 Reviews',
     h1: 'Editorial Corrections & Content Update Policy',
     description:
       'Our transparent public corrections policy, version tracking standards, and protocol for addressing reader and researcher feedback.',
@@ -424,17 +424,17 @@ export const METADATA_CATALOG: Record<string, PageMetadata> = {
   },
   '/contact': {
     path: '/contact',
-    title: 'Contact 77 Review: Editorial & Clinical Desk',
-    h1: 'Contact 77 Review: Editorial & Research Desk',
+    title: 'Contact 77 Reviews: Editorial & Clinical Desk',
+    h1: 'Contact 77 Reviews: Editorial & Research Desk',
     description:
-      'Contact the editorial desk, clinical research board, and compliance team at 77 Review for inquiries, corrections, or media requests.',
+      'Contact the editorial desk, clinical research board, and compliance team at 77 Reviews for inquiries, corrections, or media requests.',
     keywords:
-      'contact 77 Review, editorial inquiry, clinical desk contact, reader feedback',
+      'contact 77 Reviews, editorial inquiry, clinical desk contact, reader feedback',
     ogType: 'website'
   },
   '/privacy': {
     path: '/privacy',
-    title: 'Privacy Policy: Data Protection & 77 Review',
+    title: 'Privacy Policy: Data Protection & 77 Reviews',
     h1: 'Privacy Policy & Data Protection Practices',
     description:
       'Our transparent data protection practices, cookie policy, consumer rights, and security protocols in compliance with US privacy regulations.',
@@ -444,10 +444,10 @@ export const METADATA_CATALOG: Record<string, PageMetadata> = {
   },
   '/terms': {
     path: '/terms',
-    title: 'Terms of Service: User Agreement & 77 Review',
+    title: 'Terms of Service: User Agreement & 77 Reviews',
     h1: 'Terms of Service & Health Disclaimer Agreement',
     description:
-      'Terms of service, medical disclaimer, and conditions governing the use of 77 Review editorial content and interactive health comparison tools.',
+      'Terms of service, medical disclaimer, and conditions governing the use of 77 Reviews editorial content and interactive health comparison tools.',
     keywords:
       'terms of service, medical disclaimer, user agreement, website terms',
     ogType: 'website'
@@ -464,9 +464,9 @@ export function getPageMetadata(path: string): PageMetadata {
     const slug = cleanPath.replace('/review/', '');
     return {
       path: cleanPath,
-      title: `${slug.replace(/-/g, ' ')} Review (2026) – 77 Review`,
+      title: `${slug.replace(/-/g, ' ')} Review (2026) – 77 Reviews`,
       h1: `${slug.replace(/-/g, ' ')} Clinical Review & Evidence (2026)`,
-      description: `Comprehensive clinical evidence review and formulation analysis of ${slug.replace(/-/g, ' ')} by the 77 Review editorial board.`,
+      description: `Comprehensive clinical evidence review and formulation analysis of ${slug.replace(/-/g, ' ')} by the 77 Reviews editorial board.`,
       keywords: `${slug.replace(/-/g, ' ')}, supplement review, clinical evidence`,
       ogType: 'product'
     };
@@ -475,9 +475,9 @@ export function getPageMetadata(path: string): PageMetadata {
     const slug = cleanPath.replace('/article/', '');
     return {
       path: cleanPath,
-      title: `${slug.replace(/-/g, ' ')} – 77 Review Science`,
+      title: `${slug.replace(/-/g, ' ')} – 77 Reviews Science`,
       h1: `${slug.replace(/-/g, ' ')}: Clinical Research Analysis`,
-      description: `Scientific deep dive and peer-reviewed analysis on ${slug.replace(/-/g, ' ')} by the 77 Review medical research desk.`,
+      description: `Scientific deep dive and peer-reviewed analysis on ${slug.replace(/-/g, ' ')} by the 77 Reviews medical research desk.`,
       keywords: `${slug.replace(/-/g, ' ')}, scientific research, clinical trial`,
       ogType: 'article'
     };

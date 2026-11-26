@@ -34,7 +34,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
     ];
 
     if (article) {
-      title = `${article.title} – 77 Review Clinical Analysis`;
+      title = `${article.title} – 77 Reviews Clinical Analysis`;
       description = article.subtitle || article.conciseSummaryAnswer || DEFAULT_DESC;
       imageUrl = article.heroImageUrl?.startsWith('http') ? article.heroImageUrl : `${BASE_URL}${article.heroImageUrl}`;
       ogType = 'article';
@@ -81,7 +81,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
         publisher: {
           '@type': 'Organization',
           '@id': `${BASE_URL}/#organization`,
-          name: '77 Review',
+          name: '77 Reviews',
           logo: {
             '@type': 'ImageObject',
             url: `${BASE_URL}/logo-77review.png`
@@ -89,7 +89,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
         }
       });
     } else if (product) {
-      title = `${product.name} Review (${product.brand}) – 77 Review`;
+      title = `${product.name} Review (${product.brand}) – 77 Reviews`;
       description = product.shortDescription || DEFAULT_DESC;
       imageUrl = product.imageUrl?.startsWith('http') ? product.imageUrl : `${BASE_URL}${product.imageUrl}`;
       ogType = 'product';
@@ -125,7 +125,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
           },
           publisher: {
             '@type': 'Organization',
-            name: '77 Review'
+            name: '77 Reviews'
           }
         },
         aggregateRating: {
@@ -153,7 +153,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
     } else if (categoryId) {
       const cat = getCategoryById(categoryId as any);
       if (cat) {
-        title = `${cat.title} – Evidence-Based Reviews & Science – 77 Review`;
+        title = `${cat.title} – Evidence-Based Reviews & Science – 77 Reviews`;
         description = cat.description;
 
         breadcrumbItemList.push({
@@ -170,7 +170,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
         });
       }
     } else if (currentPath === '/comparisons' || currentPath === '/compare') {
-      title = 'Clinical Health & Supplement Comparisons – 77 Review';
+      title = 'Clinical Health & Supplement Comparisons – 77 Reviews';
       description = 'Head-to-head clinical formulation comparisons, ingredient benchmark grading, and cost-per-serving calculations.';
 
       breadcrumbItemList.push({
@@ -186,7 +186,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
         url: canonicalUrl
       });
     } else if (currentPath.startsWith('/ingredients')) {
-      title = 'Evidence-Graded Supplement Ingredient Directory – 77 Review';
+      title = 'Evidence-Graded Supplement Ingredient Directory – 77 Reviews';
       description = 'Explore human clinical trials, dosage standards, biological mechanisms, and scientific grades for key dietary compounds.';
 
       breadcrumbItemList.push({
@@ -206,8 +206,8 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
         .split('-')
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
         .join(' ');
-      title = `${formattedTitle} – 77 Review Institutional Governance`;
-      description = `Official 77 Review institutional governance: ${formattedTitle}. Read our clinical verification, transparency standards, and compliance rules.`;
+      title = `${formattedTitle} – 77 Reviews Institutional Governance`;
+      description = `Official 77 Reviews institutional governance: ${formattedTitle}. Read our clinical verification, transparency standards, and compliance rules.`;
 
       breadcrumbItemList.push({
         name: formattedTitle,
@@ -227,12 +227,12 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
         '@type': 'WebSite',
         '@id': `${BASE_URL}/#website`,
         url: BASE_URL,
-        name: '77 Review',
+        name: '77 Reviews',
         description: DEFAULT_DESC,
         publisher: {
           '@type': 'Organization',
           '@id': `${BASE_URL}/#organization`,
-          name: '77 Review',
+          name: '77 Reviews',
           url: BASE_URL,
           logo: {
             '@type': 'ImageObject',
@@ -295,7 +295,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
     // Page-specific Keywords from Catalog
     const keywords = pageMeta.keywords || 'evidence-based health reviews, dietary supplement evaluations, clinical trials, health science, nutrition';
     setMetaTag('meta[name="keywords"]', 'content', keywords);
-    setMetaTag('meta[name="author"]', 'content', '77 Review Editorial & Clinical Research Board');
+    setMetaTag('meta[name="author"]', 'content', '77 Reviews Editorial & Clinical Research Board');
 
     // 3. Canonical Link
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -315,7 +315,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
     setMetaTag('meta[property="og:image:alt"]', 'content', title);
     setMetaTag('meta[property="og:image:width"]', 'content', '1200');
     setMetaTag('meta[property="og:image:height"]', 'content', '630');
-    setMetaTag('meta[property="og:site_name"]', 'content', '77 Review');
+    setMetaTag('meta[property="og:site_name"]', 'content', '77 Reviews');
     setMetaTag('meta[property="og:locale"]', 'content', 'en_US');
 
     // Article Specific OpenGraph Metadata

@@ -804,7 +804,7 @@ const REVIEW_CONTENTS: Record<string, ProductReviewContent> = {
       { spec: 'Guarantee Policy', value: '180-Day 100% Money-Back Guarantee (ClickBank Secured)' }
     ],
     finalVerdictText:
-      'Neuro Serge distinguishes itself from typical nootropics by refusing to rely on artificial stimulants, synthetic caffeine, or transient energy boosters. Instead, its formulation addresses the true underlying biological drivers of age-related mental decline: neuronal membrane phospholipid loss, microglial neuro-inflammation, and cholinergic deficit. By supplying clinical doses of Phosphatidylserine, standardized Bacopa, and purified Huperzine A, Neuro Serge delivers steady, dependable cognitive clarity and memory retention. Supported by an ironclad 180-day refund policy, it earns 77 Review’s top recommendation for cognitive vitality.',
+      'Neuro Serge distinguishes itself from typical nootropics by refusing to rely on artificial stimulants, synthetic caffeine, or transient energy boosters. Instead, its formulation addresses the true underlying biological drivers of age-related mental decline: neuronal membrane phospholipid loss, microglial neuro-inflammation, and cholinergic deficit. By supplying clinical doses of Phosphatidylserine, standardized Bacopa, and purified Huperzine A, Neuro Serge delivers steady, dependable cognitive clarity and memory retention. Supported by an ironclad 180-day refund policy, it earns 77 Reviews’ top recommendation for cognitive vitality.',
     cta4Text: 'Order Neuro Serge from the Official Secure Portal (180-Day Guarantee)',
     faqs: [
       {
@@ -1253,7 +1253,7 @@ const REVIEW_CONTENTS: Record<string, ProductReviewContent> = {
       { spec: 'Official Merchant', value: 'ClickBank Authorized Retailer' }
     ],
     finalVerdictText:
-      'VisiFlora successfully bridges the gap between classic macular nutritional science and modern neuro-ophthalmology. By combining the time-tested AREDS-2 carotenoids with Astaxanthin, Bilberry anthocyanosides, Taurine, and gut-supportive polyphenols, it addresses the full spectrum of modern ocular stressors—from digital blue light fatigue to age-associated night glare. Processed securely via ClickBank with transparent pricing and an unconditional 60-day guarantee, VisiFlora earns 77 Review’s high recommendation for comprehensive vision support.',
+      'VisiFlora successfully bridges the gap between classic macular nutritional science and modern neuro-ophthalmology. By combining the time-tested AREDS-2 carotenoids with Astaxanthin, Bilberry anthocyanosides, Taurine, and gut-supportive polyphenols, it addresses the full spectrum of modern ocular stressors—from digital blue light fatigue to age-associated night glare. Processed securely via ClickBank with transparent pricing and an unconditional 60-day guarantee, VisiFlora earns 77 Reviews’ high recommendation for comprehensive vision support.',
     cta4Text: 'Order VisiFlora from the Official Secure Portal (60-Day Guarantee)',
     faqs: [
       {
@@ -1408,7 +1408,7 @@ const REVIEW_CONTENTS: Record<string, ProductReviewContent> = {
       { spec: 'Official Merchant', value: 'ClickBank Authorized Retailer' }
     ],
     finalVerdictText:
-      'Nitric Boost Ultra distinguishes itself from typical energy boosters by avoiding harsh synthetic stimulants and high-dose caffeine crashes. Instead, its formulation targets the foundational biological mechanism of physical performance and vascular health: endogenous nitric oxide production. By combining dietary inorganic nitrates from organic Beet Root with bioavailable L-Citrulline DL-Malate and standardized Epimedium icariin, it delivers smooth, sustained cardiovascular support and physical stamina. Backed by ClickBank’s 60-day refund guarantee, it earns 77 Review’s high recommendation for male circulatory wellness.',
+      'Nitric Boost Ultra distinguishes itself from typical energy boosters by avoiding harsh synthetic stimulants and high-dose caffeine crashes. Instead, its formulation targets the foundational biological mechanism of physical performance and vascular health: endogenous nitric oxide production. By combining dietary inorganic nitrates from organic Beet Root with bioavailable L-Citrulline DL-Malate and standardized Epimedium icariin, it delivers smooth, sustained cardiovascular support and physical stamina. Backed by ClickBank’s 60-day refund guarantee, it earns 77 Reviews’ high recommendation for male circulatory wellness.',
     cta4Text: 'Order Nitric Boost Ultra from the Official Secure Portal (60-Day Guarantee)',
     faqs: [
       {
@@ -1563,7 +1563,7 @@ const REVIEW_CONTENTS: Record<string, ProductReviewContent> = {
       { spec: 'Official Merchant', value: 'ClickBank Authorized Retailer' }
     ],
     finalVerdictText:
-      'Gluco6 distinguishes itself from typical glucose supplements by targeting the biochemical bottleneck of carbohydrate digestion—intestinal sucrase activity—while concurrently upregulating GLUT-4 cellular glucose uptake. By avoiding harsh stimulants and focusing on clinically documented botanicals like Sukre, standardized Gymnema, Ceylon Cinnamon, and Chromium, it provides a safe, dependable foundation for daily metabolic vitality. Backed by an unconditional 60-day refund policy, it earns 77 Review’s top recommendation for natural glucose and craving support.',
+      'Gluco6 distinguishes itself from typical glucose supplements by targeting the biochemical bottleneck of carbohydrate digestion—intestinal sucrase activity—while concurrently upregulating GLUT-4 cellular glucose uptake. By avoiding harsh stimulants and focusing on clinically documented botanicals like Sukre, standardized Gymnema, Ceylon Cinnamon, and Chromium, it provides a safe, dependable foundation for daily metabolic vitality. Backed by an unconditional 60-day refund policy, it earns 77 Reviews’ top recommendation for natural glucose and craving support.',
     cta4Text: 'Order Gluco6 from the Official Secure Portal (60-Day Guarantee)',
     faqs: [
       {
@@ -2043,7 +2043,7 @@ const REVIEW_CONTENTS: Record<string, ProductReviewContent> = {
       { spec: 'Official Merchant', value: 'Finessa (ClickBank Authorized Retailer)' }
     ],
     finalVerdictText:
-      'Finessa stands out in the crowded digestive wellness landscape by addressing the foundational, often overlooked driver of chronic abdominal bloating and sluggish bowel regularity: the gut-liver axis. By combining clinically proven choleretic agents (Dandelion, Artichoke) to accelerate bile-mediated fat breakdown with 5 Billion CFU probiotics to shorten colonic transit time and Silymarin to protect the liver, it delivers comprehensive digestive renewal. With an unmatched 180-day refund policy backed by ClickBank and transparent pricing starting at $39 per jar, Finessa earns 77 Review’s top clinical recommendation for gut and colon comfort.',
+      'Finessa stands out in the crowded digestive wellness landscape by addressing the foundational, often overlooked driver of chronic abdominal bloating and sluggish bowel regularity: the gut-liver axis. By combining clinically proven choleretic agents (Dandelion, Artichoke) to accelerate bile-mediated fat breakdown with 5 Billion CFU probiotics to shorten colonic transit time and Silymarin to protect the liver, it delivers comprehensive digestive renewal. With an unmatched 180-day refund policy backed by ClickBank and transparent pricing starting at $39 per jar, Finessa earns 77 Reviews’ top clinical recommendation for gut and colon comfort.',
     cta4Text: 'Order Finessa from the Official Secure Portal (180-Day Guarantee)',
     faqs: [
       {
@@ -2205,7 +2205,7 @@ const REVIEW_CONTENTS: Record<string, ProductReviewContent> = {
       { spec: 'Guarantee Terms', value: '60-Day 100% Money-Back Guarantee (ClickBank Secured)' }
     ],
     finalVerdictText:
-      'Java Burn provides an elegant, scientifically sound solution for coffee lovers seeking to optimize their metabolism without compromising on taste or resorting to harsh, jitter-inducing synthetic stimulants. By combining green tea EGCG catechins and green coffee chlorogenic acid with L-Theanine and L-Carnitine, it promotes 24-hour fat oxidation, blunts postprandial glucose swings, and sustains serene, productive mental focus. Backed by ClickBank’s verified 60-day money-back guarantee and discounted pricing from 9 per bottle, Java Burn receives 77 Review’s top clinical recommendation for morning coffee metabolic synergy.',
+      'Java Burn provides an elegant, scientifically sound solution for coffee lovers seeking to optimize their metabolism without compromising on taste or resorting to harsh, jitter-inducing synthetic stimulants. By combining green tea EGCG catechins and green coffee chlorogenic acid with L-Theanine and L-Carnitine, it promotes 24-hour fat oxidation, blunts postprandial glucose swings, and sustains serene, productive mental focus. Backed by ClickBank’s verified 60-day money-back guarantee and discounted pricing from 9 per bottle, Java Burn receives 77 Reviews’ top clinical recommendation for morning coffee metabolic synergy.',
     cta4Text: 'Order Java Burn from the Official Secure Portal (60-Day Guarantee)',
     faqs: [
       {
@@ -2360,7 +2360,7 @@ export const ProductReviewPage: React.FC<ProductReviewPageProps> = ({
         {/* 4.2 Discreet Affiliate Disclosure (Short & discreet under title, full at bottom) */}
         <div className="text-[11px] text-stone-500 font-mono flex items-center gap-1.5 pt-1">
           <ShieldCheck className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-          <span>Commercial Disclosure: 77 Review may receive compensation when you buy via our links at no extra cost. Full policy at page bottom.</span>
+          <span>Commercial Disclosure: 77 Reviews may receive compensation when you buy via our links at no extra cost. Full policy at page bottom.</span>
         </div>
 
         {/* Author, Reviewer & Date Transparency */}

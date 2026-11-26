@@ -19,7 +19,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <BrandLogo size="md" />
             </div>
             <p className="text-xs text-stone-400 leading-relaxed max-w-md">
-              77 Review is an independent health, fitness, and dietary supplement editorial publication. We conduct deep-dive clinical research syntheses, ingredient purity audits, and transparent consumer product evaluations without commercial bias.
+              77 Reviews is an independent health, fitness, and dietary supplement editorial publication. We conduct deep-dive clinical research syntheses, ingredient purity audits, and transparent consumer product evaluations without commercial bias.
             </p>
             <p className="text-xs text-stone-500">
               Primary Market: United States · Written in American English · Governed by peer-reviewed evidence.
@@ -382,7 +382,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   }}
                   className="hover:text-white transition-colors text-stone-300 block"
                 >
-                  About 77 Review
+                  About 77 Reviews
                 </a>
               </li>
               <li>
@@ -489,11 +489,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="pt-8 pb-8 space-y-4 text-[11px] text-stone-400 border-b border-stone-800 leading-relaxed">
           <p>
             <strong className="text-stone-300">Mandatory Medical Disclaimer: </strong>
-            The educational content published on 77 Review is intended exclusively for informational and general knowledge purposes. 77 Review is not a healthcare clinic, medical provider, diagnostic laboratory, or pharmaceutical distributor. None of the editorial evaluations or ingredient breakdowns on this website are designed to diagnose, treat, cure, or prevent any chronic disease, pathology, or injury. Do not discontinue prescribed medications or alter medical regimens without consulting your board-certified physician or specialist.
+            The educational content published on 77 Reviews is intended exclusively for informational and general knowledge purposes. 77 Reviews is not a healthcare clinic, medical provider, diagnostic laboratory, or pharmaceutical distributor. None of the editorial evaluations or ingredient breakdowns on this website are designed to diagnose, treat, cure, or prevent any chronic disease, pathology, or injury. Do not discontinue prescribed medications or alter medical regimens without consulting your board-certified physician or specialist.
           </p>
           <p>
             <strong className="text-stone-300">FTC Commercial Transparency: </strong>
-            77 Review participates in affiliate marketing programs with vetted third-party networks (including ShareASale, ClickBank, and BuyGoods) and direct merchants. We may receive financial compensation when visitors click our outbound links and make purchases. This compensation does not influence our editorial assessments, test scores, clinical trial reviews, or ingredient purity rankings.
+            77 Reviews participates in affiliate marketing programs with vetted third-party networks (including ShareASale, ClickBank, and BuyGoods) and direct merchants. We may receive financial compensation when visitors click our outbound links and make purchases. This compensation does not influence our editorial assessments, test scores, clinical trial reviews, or ingredient purity rankings.
           </p>
           <p>
             <strong className="text-stone-300">Advertising Standards Compliance: </strong>
@@ -503,7 +503,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         {/* Bottom Copyright Strip */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
-          <p>© {new Date().getFullYear()} 77 Review. All rights reserved. Independent Editorial Health Publishing.</p>
+          <p>© {new Date().getFullYear()} 77 Reviews. All rights reserved. Independent Editorial Health Publishing.</p>
           <p className="flex items-center gap-3">
             <span>American English Edition</span>
             <span aria-hidden="true">·</span>

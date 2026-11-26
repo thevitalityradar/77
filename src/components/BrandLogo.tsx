@@ -22,9 +22,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   };
 
   const dimensions = {
-    sm: { width: 114, height: 28 },
-    md: { width: 147, height: 36 },
-    lg: { width: 196, height: 48 }
+    sm: { width: 116, height: 28 },
+    md: { width: 149, height: 36 },
+    lg: { width: 199, height: 48 }
   };
 
   const imageSrc = '/logo-77review-trimmed.webp';
@@ -34,7 +34,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       {!imageFailed ? (
         <img
           src={imageSrc}
-          alt="77 Review Logo"
+          alt="77 Reviews Logo"
           width={dimensions[size].width}
           height={dimensions[size].height}
           loading="eager"
@@ -54,10 +54,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         /* Vector Fallback if image asset is unavailable */
         <svg
           className={`${heightClasses[size]} w-auto transition-transform duration-200 hover:scale-[1.02]`}
-          viewBox="0 0 490 120"
+          viewBox="0 0 530 120"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          aria-label="77 Review Logo"
+          aria-label="77 Reviews Logo"
           role="img"
         >
           <defs>
@@ -110,7 +110,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             letterSpacing="-0.03em"
             fill="#0f3b46"
           >
-            Review
+            Reviews
           </text>
         </svg>
       )}

@@ -22,7 +22,7 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
   }, [initialSlug]);
 
   const tabs = [
-    { slug: 'about', label: 'About 77 Review' },
+    { slug: 'about', label: 'About 77 Reviews' },
     { slug: 'editorial-policy', label: 'Editorial Policy' },
     { slug: 'methodology', label: 'Research Methodology' },
     { slug: 'medical-review', label: 'Medical Review Board' },
@@ -97,10 +97,10 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
         {activeSlug === 'about' && (
           <div className="space-y-6 text-stone-800 text-sm leading-relaxed">
             <h2 className="text-2xl font-serif font-bold text-stone-900 border-b border-stone-100 pb-3">
-              About 77 Review
+              About 77 Reviews
             </h2>
             <p>
-              <strong>77 Review</strong> is an independent editorial publication dedicated to health, fitness, and dietary supplement analysis. Founded in 2026, our mission is to cut through deceptive marketing, inflated label claims, and commercial affiliate hype by grounding all product reviews and educational articles in verifiable peer-reviewed science.
+              <strong>77 Reviews</strong> is an independent editorial publication dedicated to health, fitness, and dietary supplement analysis. Founded in 2026, our mission is to cut through deceptive marketing, inflated label claims, and commercial affiliate hype by grounding all product reviews and educational articles in verifiable peer-reviewed science.
             </p>
             <h3 className="text-base font-bold text-stone-900 pt-2">Our Core Principles:</h3>
             <ul className="list-disc pl-5 space-y-2 text-stone-700">
@@ -118,7 +118,7 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
               Editorial Policy & Quality Governance
             </h2>
             <p>
-              Health information requires stricter scrutiny than ordinary consumer lifestyle topics. 77 Review enforces a rigorous 7-step publishing gate workflow:
+              Health information requires stricter scrutiny than ordinary consumer lifestyle topics. 77 Reviews enforces a rigorous 7-step publishing gate workflow:
             </p>
             <div className="p-4 bg-stone-50 border border-stone-200 font-mono text-xs text-stone-700">
               Idea → Clinical Research → Draft → Source Verification → Health Risk Review → Human Specialist Sign-Off → Published
@@ -155,7 +155,7 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
             </div>
             <h3 className="text-base font-bold text-stone-900 pt-2">Desk Audit vs. Hands-on Physical Testing:</h3>
             <p>
-              In accordance with PRD Section 6.4, 77 Review clearly distinguishes between <em>physical laboratory bench testing</em> (e.g. digital force gauge stall testing on massage guns) and <em>clinical desk research synthesis</em> (evaluating published studies and Certificate of Analysis documents). We never claim physical testing occurred unless it was genuinely performed and documented.
+              In accordance with PRD Section 6.4, 77 Reviews clearly distinguishes between <em>physical laboratory bench testing</em> (e.g. digital force gauge stall testing on massage guns) and <em>clinical desk research synthesis</em> (evaluating published studies and Certificate of Analysis documents). We never claim physical testing occurred unless it was genuinely performed and documented.
             </p>
           </div>
         )}
@@ -167,7 +167,7 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
               Medical & Scientific Review Board
             </h2>
             <p>
-              Health-sensitive and high-risk content on 77 Review is audited by certified medical doctors, exercise physiologists, and registered dietitians before publication. Reviewers audit articles for factual accuracy, clinical plausibility, contraindication warnings, and regulatory compliance.
+              Health-sensitive and high-risk content on 77 Reviews is audited by certified medical doctors, exercise physiologists, and registered dietitians before publication. Reviewers audit articles for factual accuracy, clinical plausibility, contraindication warnings, and regulatory compliance.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
               {REVIEWERS.map(reviewer => (
@@ -204,14 +204,14 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
               FTC Affiliate Disclosure & Commercial Transparency
             </h2>
             <div className="p-4 bg-stone-100 border-l-2 border-emerald-800 text-stone-800 font-medium">
-              "Disclosure: 77 Review may earn a commission when you purchase through links on this page, at no additional cost to you."
+              "Disclosure: 77 Reviews may earn a commission when you purchase through links on this page, at no additional cost to you."
             </div>
             <p>
               In compliance with Federal Trade Commission (FTC) guidelines, we maintain complete transparency regarding our commercial model:
             </p>
             <ul className="list-disc pl-5 space-y-2 text-stone-700">
               <li>We partner with reputable affiliate networks (including ShareASale, ClickBank, and BuyGoods) and direct merchants.</li>
-              <li>When you click an outbound link to a merchant store and complete a purchase, 77 Review may receive a referral commission.</li>
+              <li>When you click an outbound link to a merchant store and complete a purchase, 77 Reviews may receive a referral commission.</li>
               <li>This commission incurs no additional fee for the buyer. In many cases, our partner links provide discounted introductory pricing.</li>
               <li><strong>Zero Ranking Distortion:</strong> Our editorial writers and reviewers are evaluated on research accuracy, not sales volume. Higher commissions never result in higher ratings or favorable reviews.</li>
               <li>We do not collect customer credit card details or handle fulfillment. All transactions occur on verified external merchant platforms.</li>
@@ -226,7 +226,7 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
               Corrections & Revisions Policy
             </h2>
             <p>
-              Scientific consensus evolves, product formulations change, and new clinical trials are published. 77 Review is committed to transparent factual updates:
+              Scientific consensus evolves, product formulations change, and new clinical trials are published. 77 Reviews is committed to transparent factual updates:
             </p>
             <ul className="list-disc pl-5 space-y-2 text-stone-700">
               <li>When an error of fact or citation is identified, our editorial desk updates the article and appends a dated correction notice explaining the change.</li>
@@ -240,7 +240,7 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
         {activeSlug === 'contact' && (
           <div className="space-y-6 text-stone-800 text-sm leading-relaxed">
             <h2 className="text-2xl font-serif font-bold text-stone-900 border-b border-stone-100 pb-3">
-              Contact 77 Review
+              Contact 77 Reviews
             </h2>
             <p>
               We welcome scientific inquiries, study submissions, and compliance correspondence.
@@ -282,7 +282,7 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
               Privacy Policy (Zero Sensitive Health Telemetry)
             </h2>
             <p>
-              77 Review respects reader privacy. In strict compliance with US state privacy regulations (CCPA/CPRA) and international standards:
+              77 Reviews respects reader privacy. In strict compliance with US state privacy regulations (CCPA/CPRA) and international standards:
             </p>
             <ul className="list-disc pl-5 space-y-2 text-stone-700">
               <li><strong>Zero Health Data Collection:</strong> We do not ask for or store medical diagnoses, health histories, or biometric telemetry.</li>
@@ -299,12 +299,12 @@ export const TrustAndLegalPages: React.FC<TrustAndLegalPagesProps> = ({
               Terms of Use & Medical Liability Limitation
             </h2>
             <p>
-              By accessing 77 Review, you acknowledge and agree that:
+              By accessing 77 Reviews, you acknowledge and agree that:
             </p>
             <ul className="list-disc pl-5 space-y-2 text-stone-700">
               <li>All editorial content is provided strictly for educational purposes and is not a substitute for professional clinical medical advice.</li>
               <li>Always check with your primary physician before initiating any supplement regimen or intensive physical exercise protocol.</li>
-              <li>77 Review disclaims any and all liability for decisions made or actions taken based on the information provided on this platform.</li>
+              <li>77 Reviews disclaims any and all liability for decisions made or actions taken based on the information provided on this platform.</li>
             </ul>
           </div>
         )}

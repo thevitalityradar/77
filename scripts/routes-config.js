@@ -1,5 +1,5 @@
 /**
- * Single Source of Truth for all 40 Canonical Routes on 77 Review
+ * Single Source of Truth for all 40 Canonical Routes on 77 Reviews
  * Used by SSG pre-rendering, sitemap generation, and IndexNow submission.
  * Rule: No trailing slashes except homepage '/'.
  * Lastmod dates reflect actual editorial publication and verification timestamps.
@@ -12,8 +12,8 @@ export const CANONICAL_ROUTES = [
   {
     path: '/',
     type: 'home',
-    title: '77 Review – Evidence-Aware Health, Fitness & Supplement Reviews',
-    h1: '77 Review – Evidence-Aware Health, Fitness & Supplement Reviews',
+    title: '77 Reviews – Evidence-Aware Health, Fitness & Supplement Reviews',
+    h1: '77 Reviews – Evidence-Aware Health, Fitness & Supplement Reviews',
     description: 'Independent health, fitness, and dietary supplement editorial publication delivering evidence-backed reviews, comparisons, and clinical buying guides.',
     ogType: 'website',
     lastmod: '2026-10-26'
@@ -332,9 +332,9 @@ export const CANONICAL_ROUTES = [
     path: '/about',
     type: 'legal',
     legalKey: 'about',
-    title: 'About 77 Review: Editorial Standards & Mission',
-    h1: 'About 77 Review: Independent Scientific Health Editorial',
-    description: 'Learn about 77 Review, our independent editorial mission, clinical research standards, and commitment to evidence-based health consumer reporting.',
+    title: 'About 77 Reviews: Editorial Standards & Mission',
+    h1: 'About 77 Reviews: Independent Scientific Health Editorial',
+    description: 'Learn about 77 Reviews, our independent editorial mission, clinical research standards, and commitment to evidence-based health consumer reporting.',
     ogType: 'website',
     lastmod: '2026-10-21'
   },
@@ -342,7 +342,7 @@ export const CANONICAL_ROUTES = [
     path: '/editorial-policy',
     type: 'legal',
     legalKey: 'editorial-policy',
-    title: 'Editorial Policy & Fact-Checking: 77 Review',
+    title: 'Editorial Policy & Fact-Checking: 77 Reviews',
     h1: 'Editorial Policy, Fact-Checking & Review Standards',
     description: 'Our comprehensive editorial governance, PubMed citation protocol, fact-checking methodology, and medical review requirements for all publications.',
     ogType: 'website',
@@ -352,7 +352,7 @@ export const CANONICAL_ROUTES = [
     path: '/methodology',
     type: 'legal',
     legalKey: 'methodology',
-    title: 'Clinical Review Methodology: 77 Review Standards',
+    title: 'Clinical Review Methodology: 77 Reviews Standards',
     h1: 'Scientific Review & Product Evaluation Methodology',
     description: 'Our 5-tier evidence grading hierarchy, clinical trial scrutiny standards, laboratory purity audits, and formulation ranking methodology.',
     ogType: 'website',
@@ -364,7 +364,7 @@ export const CANONICAL_ROUTES = [
     legalKey: 'medical-review',
     title: 'Medical Review Board: Certified Clinical Experts',
     h1: 'Medical Review Board & Clinical Research Council',
-    description: 'Meet the physicians, pharmacologists, and registered dietitians who audit 77 Review content for clinical accuracy, safety, and contraindications.',
+    description: 'Meet the physicians, pharmacologists, and registered dietitians who audit 77 Reviews content for clinical accuracy, safety, and contraindications.',
     ogType: 'website',
     lastmod: '2026-10-21'
   },
@@ -372,7 +372,7 @@ export const CANONICAL_ROUTES = [
     path: '/affiliate-disclosure',
     type: 'legal',
     legalKey: 'affiliate-disclosure',
-    title: 'Affiliate & Commercial Disclosure: 77 Review',
+    title: 'Affiliate & Commercial Disclosure: 77 Reviews',
     h1: 'Affiliate Disclosure & Commercial Independence Policy',
     description: 'Complete transparency regarding our affiliate partnerships, FTC compliance, commercial independence pledge, and editorial firewall policies.',
     ogType: 'website',
@@ -382,7 +382,7 @@ export const CANONICAL_ROUTES = [
     path: '/corrections',
     type: 'legal',
     legalKey: 'corrections',
-    title: 'Corrections & Updates Policy: 77 Review',
+    title: 'Corrections & Updates Policy: 77 Reviews',
     h1: 'Editorial Corrections & Content Update Policy',
     description: 'Our transparent public corrections policy, version tracking standards, and protocol for addressing reader and researcher feedback.',
     ogType: 'website',
@@ -392,9 +392,9 @@ export const CANONICAL_ROUTES = [
     path: '/contact',
     type: 'legal',
     legalKey: 'contact',
-    title: 'Contact 77 Review: Editorial & Clinical Desk',
-    h1: 'Contact 77 Review: Editorial & Research Desk',
-    description: 'Contact the editorial desk, clinical research board, and compliance team at 77 Review for inquiries, corrections, or media requests.',
+    title: 'Contact 77 Reviews: Editorial & Clinical Desk',
+    h1: 'Contact 77 Reviews: Editorial & Research Desk',
+    description: 'Contact the editorial desk, clinical research board, and compliance team at 77 Reviews for inquiries, corrections, or media requests.',
     ogType: 'website',
     lastmod: '2026-10-21'
   },
@@ -402,7 +402,7 @@ export const CANONICAL_ROUTES = [
     path: '/privacy',
     type: 'legal',
     legalKey: 'privacy',
-    title: 'Privacy Policy: Data Protection & 77 Review',
+    title: 'Privacy Policy: Data Protection & 77 Reviews',
     h1: 'Privacy Policy & Data Protection Practices',
     description: 'Our transparent data protection practices, cookie policy, consumer rights, and security protocols in compliance with US privacy regulations.',
     ogType: 'website',
@@ -412,9 +412,9 @@ export const CANONICAL_ROUTES = [
     path: '/terms',
     type: 'legal',
     legalKey: 'terms',
-    title: 'Terms of Service: User Agreement & 77 Review',
+    title: 'Terms of Service: User Agreement & 77 Reviews',
     h1: 'Terms of Service & Health Disclaimer Agreement',
-    description: 'Terms of service, medical disclaimer, and conditions governing the use of 77 Review editorial content and interactive health comparison tools.',
+    description: 'Terms of service, medical disclaimer, and conditions governing the use of 77 Reviews editorial content and interactive health comparison tools.',
     ogType: 'website',
     lastmod: '2026-10-21'
   }

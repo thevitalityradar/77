@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>77 Review – Evidence-Aware Health, Fitness &amp; Supplement Reviews</title>
+  <title>77 Reviews – Evidence-Aware Health, Fitness &amp; Supplement Reviews</title>
   <subtitle>Independent health, fitness, and supplement editorial publication delivering evidence-backed reviews, transparent comparisons, and scientific buying guides.</subtitle>
   <link href="https://77-review.vercel.app/atom.xml" rel="self" />
   <link href="https://77-review.vercel.app/" />
   <updated>2026-10-20T12:00:00Z</updated>
   <id>https://77-review.vercel.app/</id>
   <author>
-    <name>77 Review Editorial &amp; Clinical Research Board</name>
+    <name>77 Reviews Editorial &amp; Clinical Research Board</name>
     <email>thevitalityradar@gmail.com</email>
   </author>
 

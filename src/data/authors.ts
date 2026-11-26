@@ -32,7 +32,7 @@ export const REVIEWERS: Reviewer[] = [
     institution: 'Metropolitan Health Sciences Alliance',
     specialty: 'Cardiovascular Risk & Dietary Compound Safety',
     role: 'Medical Reviewer',
-    bio: 'Dr. Mercer conducts clinical medical reviews for 77 Review content touching cardiovascular markers, metabolic health, and supplement contraindications. His reviews ensure zero unsubstantiated disease-treatment claims are published.',
+    bio: 'Dr. Mercer conducts clinical medical reviews for 77 Reviews content touching cardiovascular markers, metabolic health, and supplement contraindications. His reviews ensure zero unsubstantiated disease-treatment claims are published.',
     avatarUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=300&q=80'
   },
   {

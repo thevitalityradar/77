@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  name: '77 Review',
+  name: '77 Reviews',
   tagline: 'Evidence-Aware Health, Fitness & Supplement Reviews',
   description:
     'Independent editorial publication delivering evidence-backed reviews, transparent comparisons, and scientific buying guides for health and fitness products.',
@@ -12,13 +12,13 @@ export const SITE_CONFIG = {
 
   // Editorial Governance & Compliance Policies
   affiliateDisclosureText:
-    'Disclosure: 77 Review may earn an affiliate commission when you purchase through links on this site, at no additional cost to you. Recommendations are governed strictly by documented clinical evidence and objective product benchmarks, never by commission rates.',
+    'Disclosure: 77 Reviews may earn an affiliate commission when you purchase through links on this site, at no additional cost to you. Recommendations are governed strictly by documented clinical evidence and objective product benchmarks, never by commission rates.',
 
   medicalDisclaimerText:
-    'Medical Disclaimer: Content published on 77 Review is intended strictly for general educational and informational purposes. It does not constitute medical advice, diagnosis, treatment, or personalized healthcare prescriptions. Always consult an appropriately qualified physician or registered healthcare provider before introducing any new dietary supplement, fitness equipment, or therapeutic protocol.',
+    'Medical Disclaimer: Content published on 77 Reviews is intended strictly for general educational and informational purposes. It does not constitute medical advice, diagnosis, treatment, or personalized healthcare prescriptions. Always consult an appropriately qualified physician or registered healthcare provider before introducing any new dietary supplement, fitness equipment, or therapeutic protocol.',
 
   advertisingPolicyStatement:
-    'Advertising & Commercial Policy: 77 Review adheres strictly to Google Ads Healthcare and Meta Advertising Standards. We reject unsubstantiated health claims, deceptive before-and-after promises, guaranteed cures, and products with unverified ingredients or non-transparent subscription rebills.',
+    'Advertising & Commercial Policy: 77 Reviews adheres strictly to Google Ads Healthcare and Meta Advertising Standards. We reject unsubstantiated health claims, deceptive before-and-after promises, guaranteed cures, and products with unverified ingredients or non-transparent subscription rebills.',
 
   // Navigation Links
   navLinks: [
@@ -31,7 +31,7 @@ export const SITE_CONFIG = {
 
   // Footer Legal & Trust Links
   trustLinks: [
-    { label: 'About 77 Review', href: '/about' },
+    { label: 'About 77 Reviews', href: '/about' },
     { label: 'Editorial Policy', href: '/editorial-policy' },
     { label: 'Research Methodology', href: '/methodology' },
     { label: 'Medical Review Board', href: '/medical-review' },

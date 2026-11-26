@@ -44,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               handleNavClick('/');
             }}
             className="flex items-center focus:outline-none"
-            aria-label="77 Review Home"
+            aria-label="77 Reviews Home"
           >
             <BrandLogo size="md" showTagline={false} />
           </a>

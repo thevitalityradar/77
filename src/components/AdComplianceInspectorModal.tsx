@@ -26,7 +26,7 @@ export const AdComplianceInspectorModal: React.FC<AdComplianceInspectorModalProp
     { title: 'No Negative Personal Health Attributes', passed: true, note: 'Copy does not imply the user is medically ill, unfit, or target sensitive medical diagnoses.' },
     { title: 'Zero Sensational Before-and-After Claims', passed: true, note: 'No unrealistic rapid physical transformation promises or fabricated before/after images.' },
     { title: 'No Deceptive Time-Limited Pressure', passed: true, note: 'No artificial countdown timers or false scarcity claims ("Only 2 bottles left!").' },
-    { title: 'Clear Brand Identity & Commercial Disclosure', passed: true, note: '77 Review brand, author credentials, and FTC affiliate commission disclosures prominently visible.' }
+    { title: 'Clear Brand Identity & Commercial Disclosure', passed: true, note: '77 Reviews brand, author credentials, and FTC affiliate commission disclosures prominently visible.' }
   ];
 
   return (

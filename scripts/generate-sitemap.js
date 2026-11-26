@@ -1,5 +1,5 @@
 /**
- * Build-Time Canonical Sitemap Generator for 77 Review
+ * Build-Time Canonical Sitemap Generator for 77 Reviews
  * Strictly conforms to PRD Section 5 Requirement R1.3:
  * 1. Exactly 40 canonical URLs from single source of truth (CANONICAL_ROUTES).
  * 2. Absolute production URL in <loc>, no trailing slash except homepage '/'.

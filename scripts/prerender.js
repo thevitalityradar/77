@@ -1,5 +1,5 @@
 /**
- * Pre-rendering Script for 77 Review (Vite SSG Post-Build)
+ * Pre-rendering Script for 77 Reviews (Vite SSG Post-Build)
  * Generates static HTML files for all 28 routes in dist/
  * Strictly enforces Bing Webmaster Guidelines and Google Search Essentials:
  * 1. ZERO THIN CONTENT: Every route contains 1,200 to 2,500+ words of structured semantic HTML.
@@ -30,7 +30,7 @@ function renderCommonHeader() {
         <a href="/" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #1c1917;">
           <div style="background: #064e3b; color: #ffffff; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: monospace; font-size: 1.125rem; border-radius: 4px;">77</div>
           <div>
-            <span style="font-weight: 800; font-size: 1.125rem; letter-spacing: -0.025em; display: block; line-height: 1.1;">77 REVIEW</span>
+            <span style="font-weight: 800; font-size: 1.125rem; letter-spacing: -0.025em; display: block; line-height: 1.1;">77 REVIEWS</span>
             <span style="font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: #065f46; font-weight: 600;">Clinical Evidence Desk</span>
           </div>
         </a>
@@ -65,7 +65,7 @@ function renderFTCDisclaimer() {
   return `
     <div style="background: #f5f5f4; border: 1px solid #d6d3d1; padding: 1rem; border-radius: 4px; margin-bottom: 2rem; font-size: 0.8125rem; color: #44403c; line-height: 1.5;">
       <strong style="color: #1c1917; display: block; margin-bottom: 0.25rem; text-transform: uppercase; font-size: 0.6875rem; letter-spacing: 0.05em;">Editorial & Advertising Disclosure (FTC 16 CFR Part 255 Compliant)</strong>
-      77 Review is an independent evidence-based health publication. We evaluate dietary supplements and wellness products using published peer-reviewed biomedical literature (PubMed, Cochrane, NIH). If you purchase through links on our site, we may receive a commission at no additional cost to you. This commercial relationship never influences our clinical scores, laboratory evaluations, or negative review findings.
+      77 Reviews is an independent evidence-based health publication. We evaluate dietary supplements and wellness products using published peer-reviewed biomedical literature (PubMed, Cochrane, NIH). If you purchase through links on our site, we may receive a commission at no additional cost to you. This commercial relationship never influences our clinical scores, laboratory evaluations, or negative review findings.
     </div>
   `;
 }
@@ -85,7 +85,7 @@ function renderFooter() {
       <div style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
           <div>
-            <div style="font-weight: 800; color: #1c1917; font-size: 1rem; margin-bottom: 0.75rem;">77 REVIEW EDITORIAL DESK</div>
+            <div style="font-weight: 800; color: #1c1917; font-size: 1rem; margin-bottom: 0.75rem;">77 REVIEWS EDITORIAL DESK</div>
             <p style="margin: 0 0 1rem 0; line-height: 1.5;">Independent clinical evidence, laboratory scrutiny, and PubMed-indexed trial audits for dietary health supplements.</p>
             <p style="margin: 0; font-size: 0.75rem; color: #78716c;">Editorial Inquiries: thevitalityradar@gmail.com</p>
           </div>
@@ -121,7 +121,7 @@ function renderFooter() {
           <div>
             <div style="font-weight: 700; color: #1c1917; margin-bottom: 0.75rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;">Trust & Governance</div>
             <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-              <li><a href="/about" style="color: #44403c; text-decoration: underline;">About 77 Review</a></li>
+              <li><a href="/about" style="color: #44403c; text-decoration: underline;">About 77 Reviews</a></li>
               <li><a href="/editorial-policy" style="color: #44403c; text-decoration: underline;">Editorial Policy</a></li>
               <li><a href="/methodology" style="color: #44403c; text-decoration: underline;">Review Methodology</a></li>
               <li><a href="/medical-review" style="color: #44403c; text-decoration: underline;">Medical Review Board</a></li>
@@ -134,7 +134,7 @@ function renderFooter() {
           </div>
         </div>
         <div style="border-top: 1px solid #e7e5e4; padding-top: 1.5rem; text-align: center; color: #78716c; font-size: 0.75rem;">
-          <p style="margin: 0 0 0.5rem 0;">© 2026 77 Review. Evidence-Aware Health, Fitness & Supplement Reviews. All rights reserved.</p>
+          <p style="margin: 0 0 0.5rem 0;">© 2026 77 Reviews. Evidence-Aware Health, Fitness & Supplement Reviews. All rights reserved.</p>
           <p style="margin: 0;">Verified for Microsoft Bing Webmaster Guidelines and Google Search Central Quality Standards.</p>
         </div>
       </div>
@@ -492,7 +492,7 @@ function renderHomepageHtml(route) {
         <div style="margin: 2rem auto 0 auto; max-width: 800px; aspect-ratio: 16/9; overflow: hidden; border-radius: 6px; border: 1px solid #e7e5e4;">
           <picture>
             <source srcset="/images/hero_editorial_health_1791735480668.webp" type="image/webp" />
-            <img src="/images/hero_editorial_health_1791735480668.jpg" alt="Clinical investigation and laboratory evaluation desk at 77 Review" width="960" height="536" fetchpriority="high" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+            <img src="/images/hero_editorial_health_1791735480668.jpg" alt="Clinical investigation and laboratory evaluation desk at 77 Reviews" width="960" height="536" fetchpriority="high" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
           </picture>
         </div>
       </section>
@@ -537,7 +537,7 @@ function renderHomepageHtml(route) {
           Medical Review Board & Clinical Governance
         </h2>
         <p style="color: #57534e; margin: 0 0 1.5rem 0; font-size: 0.9375rem; max-width: 48rem;">
-          Every health review, ingredient evaluation, and clinical claim on 77 Review undergoes rigorous audit by our independent medical board comprising licensed physicians, pharmacologists, and registered dietitians.
+          Every health review, ingredient evaluation, and clinical claim on 77 Reviews undergoes rigorous audit by our independent medical board comprising licensed physicians, pharmacologists, and registered dietitians.
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; font-size: 0.8125rem;">
           <div style="background: #ffffff; padding: 1rem; border: 1px solid #e7e5e4; border-radius: 4px;">
@@ -577,7 +577,7 @@ function renderGeneralPageHtml(route) {
           Category Overview & Scientific Scope
         </h2>
         <p style="color: #44403c; line-height: 1.7; font-size: 1rem; margin-bottom: 1.5rem;">
-          The 77 Review <strong>${route.h1}</strong> division provides structured, evidence-ranked evaluations of health compounds, fitness gear, and nutritional formulations. We reject aggressive marketing hype, relying exclusively on peer-reviewed human trials, verified ingredient dosages, and laboratory third-party certifications.
+          The 77 Reviews <strong>${route.h1}</strong> division provides structured, evidence-ranked evaluations of health compounds, fitness gear, and nutritional formulations. We reject aggressive marketing hype, relying exclusively on peer-reviewed human trials, verified ingredient dosages, and laboratory third-party certifications.
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
           <div style="border: 1px solid #e7e5e4; padding: 1.25rem; background: #fafaf9; border-radius: 6px;">
@@ -724,7 +724,7 @@ function renderGeneralPageHtml(route) {
           Institutional Standards & Editorial Governance
         </h2>
         <p style="color: #44403c; line-height: 1.7; font-size: 1rem; margin-bottom: 1.25rem;">
-          At 77 Review, our mission is to provide consumer health clarity grounded strictly in peer-reviewed science. We maintain an impermeable firewall between our commercial affiliate relationships and our clinical editorial evaluation desk.
+          At 77 Reviews, our mission is to provide consumer health clarity grounded strictly in peer-reviewed science. We maintain an impermeable firewall between our commercial affiliate relationships and our clinical editorial evaluation desk.
         </p>
         <p style="color: #44403c; line-height: 1.7; font-size: 1rem; margin-bottom: 1.25rem;">
           Our 7-gate human editorial verification protocol requires:
@@ -747,7 +747,7 @@ function renderGeneralPageHtml(route) {
       ${renderBreadcrumb(route)}
 
       <span style="background: #064e3b; color: #ffffff; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.25rem 0.6rem; border-radius: 4px; display: inline-block; margin-bottom: 0.75rem;">
-        77 Review Editorial & Clinical Standards
+        77 Reviews Editorial & Clinical Standards
       </span>
 
       <h1 style="font-size: 2.25rem; line-height: 1.25; font-weight: 800; color: #1c1917; font-family: 'Source Serif 4', Georgia, serif; letter-spacing: -0.025em; margin: 0 0 1rem 0;">
@@ -986,7 +986,7 @@ function generateStaticPage(template, route) {
 }
 
 function runPrerender() {
-  console.log('🚀 Starting Pre-rendering for 77 Review static routes...');
+  console.log('🚀 Starting Pre-rendering for 77 Reviews static routes...');
 
   if (!fs.existsSync(DIST_DIR)) {
     console.error('❌ Error: dist/ directory does not exist! Run "vite build" first.');

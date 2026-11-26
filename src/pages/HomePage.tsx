@@ -53,7 +53,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               Independent Scientific Health Publishing · Vol. 2026
             </span>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight">
-              77 Review – Evidence-Aware Health, Fitness &amp; Supplement Reviews
+              77 Reviews – Evidence-Aware Health, Fitness &amp; Supplement Reviews
             </h1>
             <p className="text-sm sm:text-base text-stone-600 font-serif italic mt-1">
               Evidence Over Marketing: Independent Clinical Investigations, Ingredient Benchmarks &amp; Buying Guides
