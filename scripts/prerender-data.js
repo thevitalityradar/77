@@ -10,7 +10,7 @@
  */
 
 export const SITE_METADATA = {
-  baseUrl: 'https://77-review.vercel.app',
+  baseUrl: 'https://77-reviews.vercel.app',
   siteName: '77 Reviews',
   contactEmail: 'thevitalityradar@gmail.com',
   legalEntity: '77 Reviews Editorial & Clinical Research Board'

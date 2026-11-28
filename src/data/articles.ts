@@ -1,4 +1,5 @@
 import { ArticleRecord } from '../types';
+import clinicalEditorialStudioImg from '../assets/images/clinical_editorial_studio_1795876669330.jpg';
 
 export const ARTICLES: ArticleRecord[] = [
   {
@@ -11,7 +12,7 @@ export const ARTICLES: ArticleRecord[] = [
     readingTimeMinutes: 8,
     publishDate: 'October 11, 2026',
     lastUpdatedDate: 'October 11, 2026',
-    heroImageUrl: '/images/hero_editorial_health_1791735480668.webp',
+    heroImageUrl: clinicalEditorialStudioImg,
     authorId: 'author-elena-rostova',
     reviewerId: 'rev-dr-julian-mercer',
     editorialStatus: 'published',
@@ -75,7 +76,7 @@ export const ARTICLES: ArticleRecord[] = [
     readingTimeMinutes: 7,
     publishDate: 'October 14, 2026',
     lastUpdatedDate: 'October 16, 2026',
-    heroImageUrl: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80',
+    heroImageUrl: clinicalEditorialStudioImg,
     authorId: 'author-elena-rostova',
     reviewerId: 'rev-dr-julian-mercer',
     editorialStatus: 'published',
@@ -138,7 +139,7 @@ export const ARTICLES: ArticleRecord[] = [
     readingTimeMinutes: 8,
     publishDate: 'October 16, 2026',
     lastUpdatedDate: 'October 17, 2026',
-    heroImageUrl: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=80',
+    heroImageUrl: clinicalEditorialStudioImg,
     authorId: 'author-elena-rostova',
     reviewerId: 'rev-dr-julian-mercer',
     editorialStatus: 'published',
@@ -200,7 +201,7 @@ export const ARTICLES: ArticleRecord[] = [
     readingTimeMinutes: 9,
     publishDate: 'October 18, 2026',
     lastUpdatedDate: 'October 18, 2026',
-    heroImageUrl: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1200&q=80',
+    heroImageUrl: clinicalEditorialStudioImg,
     authorId: 'author-elena-rostova',
     reviewerId: 'rev-dr-julian-mercer',
     editorialStatus: 'published',
@@ -498,7 +499,7 @@ export const ARTICLES: ArticleRecord[] = [
     readingTimeMinutes: 9,
     publishDate: 'October 24, 2026',
     lastUpdatedDate: 'October 24, 2026',
-    heroImageUrl: '/images/hero_editorial_health_1791735480668.webp',
+    heroImageUrl: clinicalEditorialStudioImg,
     authorId: 'author-marcus-vance',
     reviewerId: 'rev-dr-julian-mercer',
     editorialStatus: 'published',
@@ -594,7 +595,7 @@ export const ARTICLES: ArticleRecord[] = [
     readingTimeMinutes: 9,
     publishDate: 'October 26, 2026',
     lastUpdatedDate: 'October 26, 2026',
-    heroImageUrl: '/images/hero_editorial_health_1791735480668.webp',
+    heroImageUrl: clinicalEditorialStudioImg,
     authorId: 'author-elena-rostova',
     reviewerId: 'rev-dr-julian-mercer',
     editorialStatus: 'published',
@@ -692,7 +693,7 @@ export const ARTICLES: ArticleRecord[] = [
     authorId: 'author-marcus-vance',
     reviewerId: 'rev-dr-julian-mercer',
     readingTimeMinutes: 10,
-    heroImageUrl: '/images/hero_editorial_health_1791735480668.webp',
+    heroImageUrl: clinicalEditorialStudioImg,
     editorialStatus: 'published',
     medicalRiskLevel: 'health-sensitive',
     evidenceGrade: 'A',

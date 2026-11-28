@@ -1,7 +1,6 @@
-# robots.txt for https://77-review.vercel.app
+# robots.txt for https://77-reviews.vercel.app
 # Strictly compliant with Google Search Essentials & Bing Webmaster Guidelines
 User-agent: *
 Allow: /
-Disallow:
 
-Sitemap: https://77-review.vercel.app/sitemap.xml
+Sitemap: https://77-reviews.vercel.app/sitemap.xml

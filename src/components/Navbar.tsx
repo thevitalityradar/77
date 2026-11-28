@@ -18,11 +18,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'PhytoMemone Review', path: '/review/phytomem-one-brain-memory-review' },
-    { label: 'ProDentim Review', path: '/review/prodentim-advanced-oral-probiotics-review' },
-    { label: 'AudiSoothe Review', path: '/review/audisoothe-ear-health-tinnitus-drops-review' },
+    { label: 'Reviews', path: '/category/product-reviews-comparisons' },
+    { label: 'Supplements', path: '/category/supplements-nutrition' },
     { label: 'Comparisons', path: '/comparisons' },
-    { label: 'Evidence Index', path: '/ingredients' }
+    { label: 'Ingredients', path: '/ingredients' },
+    { label: 'About', path: '/about' }
   ];
 
   const handleNavClick = (path: string) => {
@@ -31,11 +31,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
-      {/* Top Bar Contract: 3 Zones separated by gap-8 */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        
-        {/* Zone 1: Brand Wordmark / Logo */}
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+        {/* Zone 1: Brand Wordmark */}
         <div className="shrink-0 flex items-center">
           <a
             href="/"
@@ -43,16 +41,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               e.preventDefault();
               handleNavClick('/');
             }}
-            className="flex items-center focus:outline-none"
+            className="flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6E4A]"
             aria-label="77 Reviews Home"
           >
             <BrandLogo size="md" showTagline={false} />
           </a>
         </div>
 
-        {/* Zone 2: 4-5 Concise Single-Line Navigation Links */}
+        {/* Zone 2: Concise Single-Line Navigation Links */}
         <nav
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600"
+          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#475569] min-w-0"
           aria-label="Main Navigation"
         >
           {navLinks.map((item) => {
@@ -65,10 +63,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   e.preventDefault();
                   handleNavClick(item.path);
                 }}
-                className={`transition-colors whitespace-nowrap shrink-0 py-1 ${
+                className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6E4A] ${
                   isActive
-                    ? 'text-emerald-900 font-semibold border-b-2 border-emerald-700'
-                    : 'hover:text-stone-900'
+                    ? 'text-[#0F6E4A] font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-[#0F6E4A] after:rounded-full'
+                    : 'hover:text-[#0F172A]'
                 }`}
               >
                 {item.label}
@@ -77,27 +75,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: 1 Primary Action + Quick Utilities */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Search Trigger + Single Primary CTA + Mobile Toggle */}
+        <div className="flex items-center gap-2.5 shrink-0">
           {onOpenSearch && (
             <button
+              type="button"
               onClick={onOpenSearch}
-              className="p-2 text-stone-500 hover:text-stone-900 transition-colors"
-              title="Search Reviews & Studies"
+              className="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] hover:border-slate-300 transition-[transform,color,background-color,border-color] duration-150 ease-out active:scale-[0.97] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6E4A]"
+              title="Search reviews, supplements, and clinical studies"
               aria-label="Open Search"
             >
               <Search className="w-4 h-4" />
-            </button>
-          )}
-
-          {onOpenGovernance && (
-            <button
-              onClick={onOpenGovernance}
-              className="hidden lg:inline-flex items-center gap-1.5 py-1.5 px-3 text-xs font-medium text-stone-600 bg-stone-100 hover:bg-stone-200 transition-colors whitespace-nowrap shrink-0 border border-stone-200"
-              title="Inspect Editorial Governance & Verification Trail"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-              <span>Editorial Governance</span>
             </button>
           )}
 
@@ -107,15 +95,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               e.preventDefault();
               handleNavClick('/methodology');
             }}
-            className="hidden sm:inline-block py-2 px-4 text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-900 transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center py-2.5 px-4 text-xs font-semibold text-white bg-[#0F6E4A] hover:bg-[#0B563A] rounded-lg transition-[transform,background-color] duration-150 ease-out active:scale-[0.97] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6E4A]"
           >
             Our Methodology
           </a>
 
-          {/* Mobile Hamburger Button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-stone-600 hover:text-stone-900"
+            className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-[transform,color,background-color] duration-150 ease-out active:scale-[0.97] cursor-pointer"
             aria-label="Toggle Navigation Menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -126,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-stone-200 bg-white px-4 pt-2 pb-6 space-y-3">
+        <div className="md:hidden border-b border-[#E2E8F0] bg-white px-4 pt-3 pb-6 space-y-3 origin-top animate-popover-in">
           <div className="space-y-1">
             {navLinks.map((item) => (
               <a
@@ -136,10 +124,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   e.preventDefault();
                   handleNavClick(item.path);
                 }}
-                className={`block w-full text-left py-2.5 px-3 text-sm font-medium ${
+                className={`block w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium ${
                   currentPath === item.path
-                    ? 'bg-emerald-50 text-emerald-900 font-semibold'
-                    : 'text-stone-700 hover:bg-stone-50'
+                    ? 'bg-[#F0FDF4] text-[#0F6E4A] font-semibold'
+                    : 'text-[#334155] hover:bg-[#F8FAFC]'
                 }`}
               >
                 {item.label}
@@ -147,26 +135,28 @@ export const Navbar: React.FC<NavbarProps> = ({
             ))}
           </div>
 
-          <div className="pt-3 border-t border-stone-100 flex flex-col gap-2">
+          <div className="pt-3 border-t border-[#E2E8F0] flex flex-col gap-2">
             <a
               href="/methodology"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick('/methodology');
               }}
-              className="w-full py-2.5 text-center text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-900"
+              className="w-full py-2.5 px-4 text-center text-xs font-semibold text-white bg-[#0F6E4A] hover:bg-[#0B563A] rounded-lg transition-[transform,background-color] duration-150 ease-out active:scale-[0.97] block"
             >
-              Our Methodology & Evidence Hierarchy
+              Our Evaluation Methodology
             </a>
             {onOpenGovernance && (
               <button
+                type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenGovernance();
                 }}
-                className="w-full py-2 text-center text-xs font-medium text-stone-600 bg-stone-100 hover:bg-stone-200 border border-stone-200"
+                className="w-full py-2.5 px-4 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#334155] bg-[#F8FAFC] hover:bg-[#F3F5F4] border border-[#E2E8F0] rounded-lg transition-[transform,background-color] duration-150 ease-out active:scale-[0.97] cursor-pointer"
               >
-                Inspect Editorial Governance
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0F6E4A]" />
+                <span>Editorial Governance Protocol</span>
               </button>
             )}
           </div>

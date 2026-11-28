@@ -7,7 +7,7 @@ import https from 'node:https';
 import { SITE_URL } from './site-config.js';
 import { CANONICAL_ROUTES, getCanonicalUrl } from './routes-config.js';
 
-const HOST = '77-review.vercel.app';
+const HOST = '77-reviews.vercel.app';
 const KEY = 'b52a5a5e712e405d802997ad0f5579a7';
 const KEY_LOCATION = `${SITE_URL}/${KEY}.txt`;
 

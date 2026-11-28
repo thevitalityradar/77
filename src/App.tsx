@@ -172,7 +172,7 @@ export default function App() {
   const currentActiveItem = currentArticle || currentProduct;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBFBFA] text-stone-900 font-sans selection:bg-emerald-100 selection:text-emerald-950">
+    <div className="min-h-screen flex flex-col bg-white text-[#0F172A] font-sans selection:bg-[#0F6E4A]/15 selection:text-[#0F172A] overflow-x-clip">
       {/* Dynamic SEO Meta, OpenGraph, Twitter and Structured Data */}
       <SEOHead
         currentPath={currentPath}
@@ -182,7 +182,7 @@ export default function App() {
         legalSlug={matchingLegal}
       />
       
-      {/* Top Navigation Bar with Top Bar Contract */}
+      {/* Top Navigation Bar */}
       <Navbar
         currentPath={currentPath}
         onNavigate={navigate}
@@ -192,7 +192,7 @@ export default function App() {
 
       {/* Main Editorial Body */}
       <main className="flex-1">
-        <React.Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-xs font-mono text-stone-400">Loading Clinical Research...</div>}>
+        <React.Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-sm font-medium text-[#64748B]">Loading clinical research...</div>}>
           {renderCurrentPage()}
         </React.Suspense>
       </main>

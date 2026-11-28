@@ -1,28 +1,25 @@
 import React, { useState } from 'react';
 import {
-  ArrowLeft,
   ExternalLink,
   ShieldCheck,
   CheckCircle2,
   XCircle,
-  AlertTriangle,
   Award,
   ChevronDown,
   ChevronUp,
-  Microscope,
-  PackageCheck,
-  Truck,
-  RotateCcw,
   Clock,
-  Camera,
   Star,
   Check,
   HelpCircle,
-  FileText
+  FileText,
+  FlaskConical,
+  ListChecks
 } from 'lucide-react';
 import { ProductRecord } from '../types';
 import { getAuthorById, getReviewerById } from '../data/authors';
 import { AffiliateDisclosureBanner } from '../components/AffiliateDisclosureBanner';
+import { EvidenceBadge } from '../components/EvidenceBadge';
+import { formatCountLabel, pluralize } from '../utils/format';
 
 interface ProductReviewPageProps {
   product: ProductRecord;
@@ -852,7 +849,7 @@ const REVIEW_CONTENTS: Record<string, ProductReviewContent> = {
       }
     ]
   },
-  'prod-igenics-vision-breakthrough': {
+  'prod-igenics-vision-support': {
     h1Title: 'iGenics Review: Clinical Evaluation of AREDS-2 & Botanical Vision Restoration Formula (2026)',
     subtitle:
       'A board-reviewed examination of iGenics—analyzing Lutein, Zeaxanthin, Ginkgo Biloba, Bilberry, and Saffron for macular pigment optical density, night driving contrast, and photoreceptor resilience.',
@@ -2205,7 +2202,7 @@ const REVIEW_CONTENTS: Record<string, ProductReviewContent> = {
       { spec: 'Guarantee Terms', value: '60-Day 100% Money-Back Guarantee (ClickBank Secured)' }
     ],
     finalVerdictText:
-      'Java Burn provides an elegant, scientifically sound solution for coffee lovers seeking to optimize their metabolism without compromising on taste or resorting to harsh, jitter-inducing synthetic stimulants. By combining green tea EGCG catechins and green coffee chlorogenic acid with L-Theanine and L-Carnitine, it promotes 24-hour fat oxidation, blunts postprandial glucose swings, and sustains serene, productive mental focus. Backed by ClickBank’s verified 60-day money-back guarantee and discounted pricing from 9 per bottle, Java Burn receives 77 Reviews’ top clinical recommendation for morning coffee metabolic synergy.',
+      'Java Burn provides an elegant, scientifically sound solution for coffee lovers seeking to optimize their metabolism without compromising on taste or resorting to harsh, jitter-inducing synthetic stimulants. By combining green tea EGCG catechins and green coffee chlorogenic acid with L-Theanine and L-Carnitine, it promotes 24-hour fat oxidation, blunts postprandial glucose swings, and sustains serene, productive mental focus. Backed by ClickBank’s verified 60-day money-back guarantee and discounted pricing from $49 per bottle, Java Burn receives 77 Reviews’ top clinical recommendation for morning coffee metabolic synergy.',
     cta4Text: 'Order Java Burn from the Official Secure Portal (60-Day Guarantee)',
     faqs: [
       {
@@ -2277,56 +2274,101 @@ export const ProductReviewPage: React.FC<ProductReviewPageProps> = ({
     setOpenFaqIndex(openFaqIndex === idx ? null : idx);
   };
 
-  // Safe fallback to review content or product id
   const reviewContent =
     REVIEW_CONTENTS[product.id] ||
     REVIEW_CONTENTS['prod-phytomem-one-memory'];
 
   const affiliateLink = product.affiliateUrl;
 
+  const fallbackImageSrc =
+    product.id === 'prod-igenics-vision-support'
+      ? '/images/products/igenics-bottles.png'
+      : product.id === 'prod-neuroserge-memory-complex'
+      ? '/images/products/neuroserge-bottles.webp'
+      : product.id === 'prod-prostavive-prostate-vitality'
+      ? '/images/products/prostavive-bottles.png'
+      : product.id === 'prod-finessa-gut-liver-digestion'
+      ? 'https://myfinessa.com/home/images/finessa-3D-pro-img-withing.png?'
+      : product.id === 'prod-java-burn-coffee-metabolism'
+      ? 'https://d2h8hiv6zzm73v.cloudfront.net/vendors/javaburn/form-image/84ec79db-cb95-4d98-a742-e20ef9d5a9e8.png'
+      : product.id === 'prod-spartamax-male-enhancement-gummies'
+      ? 'https://getspartamax.com/assets/imgs/bottles/6bottles-black-gummies.png'
+      : product.id === 'prod-the-pineal-guardian-brain-drops'
+      ? 'https://d2h8hiv6zzm73v.cloudfront.net/vendors/pgrdnvip/form-image/9c40c66b-12d0-43a4-bccb-5f9d5f38c0f5.png'
+      : product.id === 'prod-audisoothe-ear-support'
+      ? 'https://d2h8hiv6zzm73v.cloudfront.net/vendors/audifort/form-image/2b3fc884-fda0-45b0-9693-56eb7ebaee29.png'
+      : product.id === 'prod-prodentim-oral-health'
+      ? 'https://prodentim101.com//statics/img/introducting_prodentim.png?'
+      : '/products/phytomemone.png';
+
+  const productImgSrc = imgError ? fallbackImageSrc : product.imageUrl;
+  const ingredients = product.ingredients || [];
+
+  const tocSections = [
+    { id: 'quick-verdict', label: 'Quick Verdict & Pros/Cons' },
+    { id: 'pricing-value', label: 'Pricing & Bundle Value' },
+    { id: 'who-its-for', label: "Who It's For & Skip Criteria" },
+    ...(ingredients.length > 0
+      ? [{ id: 'ingredients-dosage', label: 'Ingredient & Dosage Breakdown' }]
+      : []),
+    { id: 'clinical-timeline', label: 'Physiological Timeline' },
+    { id: 'quality-guarantee', label: 'Manufacturing & Guarantee' },
+    { id: 'comparison', label: 'Market Alternatives' },
+    { id: 'specifications', label: 'Product Specifications' },
+    { id: 'final-verdict', label: 'Final Editorial Verdict' },
+    { id: 'faq', label: 'Frequently Asked Questions' },
+    { id: 'citations', label: 'Peer-Reviewed Citations' }
+  ];
+
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-      
-      {/* 1. Breadcrumb & Compliance Action (Internal Hyperlinks for Bingbot & UX) */}
-      <nav aria-label="Breadcrumb" className="flex items-center justify-between border-b border-stone-200 pb-3 text-xs font-mono">
-        <div className="flex items-center gap-2 text-stone-500">
+    <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+      {/* 1. Breadcrumb & Compliance Controls */}
+      <nav
+        aria-label="Breadcrumb"
+        className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 text-xs"
+      >
+        <div className="flex flex-wrap items-center gap-2 text-[#64748B]">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="hover:text-stone-900 transition-colors"
+            className="hover:text-[#0F172A] transition-colors"
           >
             Home
           </a>
-          <span aria-hidden="true" className="text-stone-300">/</span>
+          <span aria-hidden="true" className="text-slate-300">/</span>
           <a
             href="/category/supplements-nutrition"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/category/supplements-nutrition');
             }}
-            className="hover:text-stone-900 transition-colors"
+            className="hover:text-[#0F172A] transition-colors"
           >
-            Supplements & Nutrition
+            Supplements &amp; Nutrition
           </a>
-          <span aria-hidden="true" className="text-stone-300">/</span>
-          <span className="text-stone-700 font-medium truncate max-w-xs">{product.name}</span>
+          <span aria-hidden="true" className="text-slate-300">/</span>
+          <span className="text-[#0F172A] font-medium truncate max-w-xs sm:max-w-md">
+            {product.name}
+          </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <button
+            type="button"
             onClick={() => onOpenComplianceAudit(product)}
-            className="text-stone-600 hover:text-emerald-800 underline underline-offset-2 inline-flex items-center gap-1"
+            className="text-[#475569] hover:text-[#0F6E4A] underline underline-offset-2 inline-flex items-center gap-1.5 transition-[transform,color] duration-150 ease-out active:scale-[0.97] cursor-pointer"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Ad & Regulatory Verification</span>
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0F6E4A]" />
+            <span>Ad &amp; Regulatory Verification</span>
           </button>
           {onOpenGovernance && (
             <button
+              type="button"
               onClick={onOpenGovernance}
-              className="text-stone-500 hover:text-stone-800 underline underline-offset-2 hidden sm:inline-flex"
+              className="text-[#64748B] hover:text-[#0F172A] underline underline-offset-2 hidden sm:inline-flex transition-[transform,color] duration-150 ease-out active:scale-[0.97] cursor-pointer"
             >
               Editorial Log
             </button>
@@ -2334,734 +2376,809 @@ export const ProductReviewPage: React.FC<ProductReviewPageProps> = ({
         </div>
       </nav>
 
-      {/* ========================================================= */}
-      {/* 4.1 TÍTULO (H1) & 4.2 AVISO DE AFILIADO DISCRETO */}
-      {/* ========================================================= */}
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-          <span className="text-emerald-800 uppercase tracking-widest font-semibold">
+      {/* 2. Compact Authority Header */}
+      <header className="max-w-4xl space-y-4">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-[#0F6E4A] uppercase tracking-wider font-semibold">
             {reviewContent.categoryTag}
           </span>
-          <span aria-hidden="true" className="text-stone-300">/</span>
-          <span className="text-stone-600 font-medium">{product.brand}</span>
-          <span aria-hidden="true" className="text-stone-300">/</span>
-          <span className="text-stone-500">Clinical Desk Review</span>
+          <span aria-hidden="true" className="text-slate-300">·</span>
+          <span className="text-[#475569] font-medium">{product.brand}</span>
+          <span aria-hidden="true" className="text-slate-300">·</span>
+          <span className="text-[#64748B]">
+            {product.reviewMethodologyType === 'hands_on_testing'
+              ? 'Bench Tested Review'
+              : 'Clinical Desk Evaluation'}
+          </span>
         </div>
 
-        {/* 4.1 H1 Title */}
-        <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-serif font-bold text-stone-900 tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-serif font-bold text-[#0F172A] tracking-[-0.02em] leading-[1.15]">
           {reviewContent.h1Title}
         </h1>
 
-        <p className="text-stone-600 text-base sm:text-lg leading-relaxed font-sans">
+        <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-[68ch]">
           {reviewContent.subtitle}
         </p>
 
-        {/* 4.2 Discreet Affiliate Disclosure (Short & discreet under title, full at bottom) */}
-        <div className="text-[11px] text-stone-500 font-mono flex items-center gap-1.5 pt-1">
-          <ShieldCheck className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-          <span>Commercial Disclosure: 77 Reviews may receive compensation when you buy via our links at no extra cost. Full policy at page bottom.</span>
-        </div>
-
-        {/* Author, Reviewer & Date Transparency */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-stone-500 font-mono border-y border-stone-200 py-3">
-          <span>By: <strong className="text-stone-800">{author.name}</strong></span>
-          <span aria-hidden="true" className="text-stone-300">·</span>
-          <span>Medical Review: <strong className="text-stone-800">{reviewer?.name}</strong></span>
-          <span aria-hidden="true" className="text-stone-300">·</span>
-          <span>Last Verified: <strong className="text-stone-800">{product.lastVerifiedDate}</strong></span>
-          <span aria-hidden="true" className="text-stone-300">·</span>
-          <span className="inline-flex items-center gap-1 text-stone-600">
+        {/* Single-Line Author, Reviewer & Update Metadata */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#64748B] border-y border-[#E2E8F0] py-3 tabular-nums">
+          <span>
+            By <strong className="text-[#0F172A] font-semibold">{author.name}</strong>
+          </span>
+          <span aria-hidden="true" className="text-slate-300">·</span>
+          <span>
+            Medical Review: <strong className="text-[#0F172A] font-semibold">{reviewer?.name}</strong>
+          </span>
+          <span aria-hidden="true" className="text-slate-300">·</span>
+          <span>
+            Last Verified: <strong className="text-[#0F172A] font-semibold">{product.lastVerifiedDate}</strong>
+          </span>
+          <span aria-hidden="true" className="text-slate-300">·</span>
+          <span className="inline-flex items-center gap-1 text-[#475569]">
             <Clock className="w-3.5 h-3.5" />
             <span>{reviewContent.readingTimeMinutes} min read</span>
           </span>
         </div>
+
+        {/* Subtle Affiliate Disclosure Box */}
+        <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-4 py-2.5 text-xs text-[#475569] flex items-center gap-2">
+          <ShieldCheck className="w-4 h-4 text-[#0F6E4A] shrink-0" />
+          <span>
+            <strong className="text-[#0F172A] font-semibold">Reader Disclosure:</strong> 77 Reviews may earn an affiliate commission if you purchase through links on this page, at no extra cost to you.
+          </span>
+        </div>
       </header>
 
-      {/* ========================================================= */}
-      {/* 4.3 QUICK TAKE (CAIXA DE VEREDITO) - WITH CTA 1 */}
-      {/* ========================================================= */}
-      <section className="border-2 border-emerald-900/20 bg-white p-6 sm:p-8 space-y-6 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-4">
-          <div className="space-y-1">
-            <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-bold block">
-              Quick Take & Editorial Verdict
+      {/* 3. Above-the-Fold 2-Column "Quick Verdict" Summary Card */}
+      <section
+        id="quick-verdict"
+        className="scroll-mt-24 rounded-xl border border-[#E2E8F0] bg-white shadow-xs overflow-hidden"
+      >
+        <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span className="text-xs uppercase tracking-wider text-[#0F6E4A] font-semibold block">
+              Quick Verdict
             </span>
-            <h2 className="text-2xl font-serif font-bold text-stone-900">
-              The Bottom Line on {product.name}
+            <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#0F172A]">
+              Our Bottom Line on {product.name}
             </h2>
           </div>
-          <div className="flex items-baseline gap-2 bg-stone-50 border border-stone-200 px-4 py-2 shrink-0">
-            <span className="text-xs uppercase font-mono text-stone-500">Overall Rating:</span>
-            <span className="text-2xl font-bold font-mono text-emerald-800 tabular-nums">
-              {product.rating.overall} <span className="text-xs text-stone-400 font-normal">/ 10</span>
-            </span>
-          </div>
-        </div>
 
-        {/* 2 to 4 lines Quick Take Content */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div className="md:col-span-4 bg-stone-50 border border-stone-200 p-3 flex flex-col items-center justify-center">
-            <img
-              src={
-                imgError
-                  ? product.id === 'prod-igenics-vision-breakthrough'
-                    ? '/images/products/igenics-bottles.png'
-                    : product.id === 'prod-neuroserge-memory-complex'
-                    ? '/images/products/neuroserge-bottles.webp'
-                    : product.id === 'prod-prostavive-prostate-vitality'
-                    ? '/images/products/prostavive-bottles.png'
-                    : product.id === 'prod-finessa-gut-liver-digestion'
-                    ? 'https://myfinessa.com/home/images/finessa-3D-pro-img-withing.png?'
-                    : product.id === 'prod-java-burn-coffee-metabolism'
-                    ? 'https://d2h8hiv6zzm73v.cloudfront.net/vendors/javaburn/form-image/84ec79db-cb95-4d98-a742-e20ef9d5a9e8.png'
-                    : product.id === 'prod-spartamax-male-enhancement-gummies'
-                    ? 'https://getspartamax.com/assets/imgs/bottles/6bottles-black-gummies.png'
-                    : product.id === 'prod-the-pineal-guardian-brain-drops'
-                    ? 'https://d2h8hiv6zzm73v.cloudfront.net/vendors/pgrdnvip/form-image/9c40c66b-12d0-43a4-bccb-5f9d5f38c0f5.png'
-                    : product.id === 'prod-audisoothe-ear-support'
-                    ? 'https://d2h8hiv6zzm73v.cloudfront.net/vendors/audifort/form-image/2b3fc884-fda0-45b0-9693-56eb7ebaee29.png'
-                    : product.id === 'prod-prodentim-oral-health'
-                    ? 'https://prodentim101.com//statics/img/introducting_prodentim.png?'
-                    : '/products/phytomemone.png'
-                  : product.imageUrl
-              }
-              alt={`${product.name} Supplement Bottle`}
-              width={320}
-              height={320}
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              onError={() => setImgError(true)}
-              className="max-h-48 w-auto object-contain"
-            />
-            <span className="text-[10px] font-mono text-stone-400 mt-2 text-center">
-              Official US Packaged Unit · cGMP Certified
-            </span>
-          </div>
-
-          <div className="md:col-span-8 space-y-4 text-sm leading-relaxed text-stone-700">
-            <p className="font-medium text-stone-900 leading-normal">
-              {reviewContent.quickTakeVerdict}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-stone-50 p-4 border border-stone-200">
-              <div>
-                <strong className="text-emerald-900 font-bold uppercase tracking-wider block font-mono text-[11px] mb-1">
-                  ✓ Best For:
-                </strong>
-                <p className="text-stone-700">
-                  {reviewContent.bestFor}
-                </p>
-              </div>
-              <div>
-                <strong className="text-stone-900 font-bold uppercase tracking-wider block font-mono text-[11px] mb-1">
-                  ✕ Skip If:
-                </strong>
-                <p className="text-stone-700">
-                  {reviewContent.skipIf}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <div className="text-xs font-mono">
-                <span className="text-stone-500">Official Pricing: </span>
-                <strong className="text-stone-900 text-sm">
-                  ${product.price.toFixed(2)} - ${product.pricingPackages?.[0]?.totalPrice || 69} / bottle
-                </strong>
-                <span className="text-stone-400 ml-1">({product.refundPolicy.slice(0, 32)}...)</span>
-              </div>
+          <div className="flex flex-wrap items-center gap-3">
+            {product.winnerBadge && (
+              <span className="text-xs font-semibold text-[#0F6E4A] bg-[#F0FDF4] border border-emerald-200 rounded-lg px-3 py-1.5">
+                {product.winnerBadge}
+              </span>
+            )}
+            <div className="inline-flex items-center gap-2 bg-[#FFFBEB] border border-amber-200 rounded-lg px-3.5 py-1.5 shrink-0">
+              <Star className="w-4 h-4 fill-[#D97706] text-[#D97706]" />
+              <span className="text-lg font-bold text-[#0F172A] tabular-nums">
+                {product.rating.overall.toFixed(1)}
+                <span className="text-xs text-[#64748B] font-medium"> / 10</span>
+              </span>
             </div>
           </div>
         </div>
 
-        {/* CTA 1 (Inside Quick Take) */}
-        <div className="pt-4 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="text-xs text-stone-500 font-mono">
-            Direct Merchant Portal · Zero Hidden Rebills
-          </span>
-          <a
-            href={affiliateLink}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="w-full sm:w-auto px-6 py-3.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs tracking-wide transition-colors inline-flex items-center justify-center gap-2 shadow-xs group"
-          >
-            <span>{reviewContent.cta1Text}</span>
-            <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-          </a>
+        <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Side: Product Visual, Verdict, Key Details, Primary CTA */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <div className="sm:col-span-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 flex flex-col items-center justify-center">
+                <img
+                  src={productImgSrc}
+                  alt={`${product.name} Supplement Bottle`}
+                  width={320}
+                  height={320}
+                  loading="eager"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgError(true)}
+                  className="max-h-44 w-auto object-contain"
+                />
+                <span className="text-[11px] text-[#64748B] mt-2 text-center">
+                  US cGMP Facility · Verified Unit
+                </span>
+              </div>
+
+              <div className="sm:col-span-7 space-y-3">
+                <p className="text-sm sm:text-base text-[#0F172A] leading-relaxed font-medium">
+                  {reviewContent.quickTakeVerdict}
+                </p>
+                <div className="text-xs text-[#475569] space-y-1.5 pt-1">
+                  <p>
+                    <strong className="text-[#0F6E4A] font-semibold">Best For: </strong>
+                    {reviewContent.bestFor}
+                  </p>
+                  <p>
+                    <strong className="text-[#0F172A] font-semibold">Skip If: </strong>
+                    {reviewContent.skipIf}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#E2E8F0]">
+              <div className="text-xs text-[#475569] tabular-nums">
+                <span className="block text-[#64748B]">Verified Official Pricing</span>
+                <strong className="text-[#0F172A] text-base font-bold">
+                  From ${product.price.toFixed(2)} / bottle
+                </strong>
+                <span className="ml-1.5 text-[#0F6E4A] font-semibold">
+                  · {product.guaranteeDays}-Day Money-Back Guarantee
+                </span>
+              </div>
+
+              <a
+                href={affiliateLink}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                className="px-6 py-3.5 bg-[#0F6E4A] hover:bg-[#0B563A] text-white font-semibold text-xs sm:text-sm rounded-lg transition-[transform,background-color] duration-150 ease-out active:scale-[0.97] inline-flex items-center justify-center gap-2 shrink-0"
+              >
+                <span>Check Official Website Availability</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Side: Scannable Pros & Cons Lists */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-2.5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0F6E4A]">
+                Key Advantages (Pros)
+              </h3>
+              <ul className="space-y-2 text-xs text-[#334155] leading-relaxed">
+                {reviewContent.pros.slice(0, 4).map((pro, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-[#0F6E4A] shrink-0 mt-0.5" />
+                    <span>{pro}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-2.5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
+                Documented Limitations (Cons)
+              </h3>
+              <ul className="space-y-2 text-xs text-[#475569] leading-relaxed">
+                {reviewContent.cons.slice(0, 3).map((con, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-[#64748B] shrink-0 mt-0.5" />
+                    <span>{con}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* 4.4 PREÇO E CUSTO-BENEFÍCIO (VALUE FOR MONEY) - WITH CTA 2 */}
-      {/* ========================================================= */}
-      <section className="space-y-6">
-        <div className="border-b border-stone-200 pb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-semibold block">
-            Pricing Analysis & Bundle Options
-          </span>
-          <h2 className="text-2xl font-serif font-bold text-stone-900">
-            Price, Value for Money & Extra Costs
-          </h2>
-        </div>
+      {/* 4. 2-Column Editorial Reading Layout (68% Main + 32% Sticky Sidebar) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* MAIN READING COLUMN (~67%) */}
+        <div className="lg:col-span-8 space-y-12 min-w-0">
+          {/* Price, Value for Money & Bundle Tiers */}
+          <section id="pricing-value" className="scroll-mt-24 space-y-6">
+            <div className="border-b border-[#E2E8F0] pb-3">
+              <span className="text-xs uppercase tracking-wider text-[#0F6E4A] font-semibold block mb-1">
+                Pricing Analysis &amp; Bundle Tiers
+              </span>
+              <h2 className="text-2xl font-serif font-bold text-[#0F172A]">
+                Price, Value for Money &amp; Extra Costs
+              </h2>
+            </div>
 
-        <p className="text-stone-700 text-sm sm:text-base leading-relaxed">
-          {reviewContent.valueForMoneyText}
-        </p>
+            <p className="text-[#334155] text-sm sm:text-base leading-relaxed">
+              {reviewContent.valueForMoneyText}
+            </p>
 
-        {/* Pricing Table / Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {product.pricingPackages?.map((pkg, idx) => (
-            <div
-              key={idx}
-              className={`p-5 border flex flex-col justify-between ${
-                pkg.isBestValue
-                  ? 'border-2 border-emerald-800 bg-emerald-50/20 relative'
-                  : 'border-stone-200 bg-white'
-              }`}
-            >
-              {pkg.isBestValue && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-800 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 shadow-xs">
-                  Best Value · Recommended
-                </div>
-              )}
-              <div className="space-y-3">
-                <div className="border-b border-stone-100 pb-2">
-                  <h3 className="font-serif font-bold text-stone-900 text-lg">
-                    {pkg.bottles} {pkg.bottles === 1 ? 'Bottle' : 'Bottles'} ({pkg.supplyMonths} Mo. Supply)
-                  </h3>
-                  <span className="text-xs text-stone-500 font-mono block mt-0.5">
-                    {pkg.savingsText}
-                  </span>
-                </div>
-
-                <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-mono font-bold text-stone-900">
-                    ${pkg.pricePerBottle}
-                  </span>
-                  <span className="text-xs text-stone-500 font-mono">/ bottle</span>
-                </div>
-
-                <p className="text-xs text-stone-600 font-mono">
-                  Total: ${pkg.totalPrice} · {pkg.shippingText}
-                </p>
-              </div>
-
-              <div className="pt-4 mt-4 border-t border-stone-100">
-                <a
-                  href={affiliateLink}
-                  target="_blank"
-                  rel="sponsored nofollow noopener"
-                  className={`w-full py-2.5 px-3 text-xs font-semibold text-center block transition-colors ${
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {product.pricingPackages?.map((pkg, idx) => (
+                <div
+                  key={idx}
+                  className={`p-5 rounded-xl border flex flex-col justify-between ${
                     pkg.isBestValue
-                      ? 'bg-emerald-800 hover:bg-emerald-900 text-white'
-                      : 'bg-stone-100 hover:bg-stone-200 text-stone-900'
+                      ? 'border-2 border-[#0F6E4A] bg-[#F0FDF4]/50 relative'
+                      : 'border-[#E2E8F0] bg-white'
                   }`}
                 >
-                  Select Package →
+                  {pkg.isBestValue && (
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0F6E4A] text-white text-[11px] font-semibold px-3 py-0.5 rounded-md whitespace-nowrap">
+                      Best Value
+                    </div>
+                  )}
+                  <div className="space-y-3">
+                    <div className="border-b border-[#E2E8F0] pb-2">
+                      <h3 className="font-serif font-bold text-[#0F172A] text-lg tabular-nums">
+                        {pkg.bottles} {pluralize(pkg.bottles, 'Bottle', 'Bottles')} ({pkg.supplyMonths} Mo.)
+                      </h3>
+                      <span className="text-xs text-[#64748B] block mt-0.5 tabular-nums">
+                        {pkg.savingsText}
+                      </span>
+                    </div>
+
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-3xl font-bold text-[#0F172A] tabular-nums">
+                        ${pkg.pricePerBottle}
+                      </span>
+                      <span className="text-xs text-[#64748B]">/ bottle</span>
+                    </div>
+
+                    <p className="text-xs text-[#475569] tabular-nums">
+                      Total: ${pkg.totalPrice} · {pkg.shippingText}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 mt-4 border-t border-[#E2E8F0]">
+                    <a
+                      href={affiliateLink}
+                      target="_blank"
+                      rel="sponsored nofollow noopener"
+                      className={`w-full py-2.5 px-3 text-xs font-semibold text-center rounded-lg block transition-[transform,background-color] duration-150 ease-out active:scale-[0.97] ${
+                        pkg.isBestValue
+                          ? 'bg-[#0F6E4A] hover:bg-[#0B563A] text-white'
+                          : 'bg-[#F8FAFC] hover:bg-[#F3F5F4] border border-[#E2E8F0] text-[#0F172A]'
+                      }`}
+                    >
+                      Select Package →
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="text-xs text-[#475569]">
+                <strong className="text-[#0F172A]">Transparent Purchasing:</strong> One-time checkout with zero forced auto-ship subscriptions or hidden recurring charges.
+              </div>
+              <a
+                href={affiliateLink}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[#0F6E4A] hover:bg-[#0B563A] text-white font-semibold text-xs rounded-lg transition-[transform,background-color] duration-150 ease-out active:scale-[0.97] inline-flex items-center justify-center gap-1.5 shrink-0"
+              >
+                <span>{reviewContent.cta2Text}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </section>
+
+          {/* Candidate Matching & Full Pros/Cons */}
+          <section id="who-its-for" className="scroll-mt-24 space-y-6">
+            <div className="border-b border-[#E2E8F0] pb-3">
+              <span className="text-xs uppercase tracking-wider text-[#0F6E4A] font-semibold block mb-1">
+                Candidate Assessment
+              </span>
+              <h2 className="text-2xl font-serif font-bold text-[#0F172A]">
+                Who It&apos;s For &amp; Who Should Skip It
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-6 rounded-xl border border-[#E2E8F0] bg-white space-y-4">
+                <h3 className="font-serif font-bold text-[#0F172A] text-lg flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-[#0F6E4A] shrink-0" />
+                  <span>Recommended For</span>
+                </h3>
+                <ul className="space-y-3 text-sm text-[#334155] leading-relaxed">
+                  {reviewContent.whoItsFor.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#0F6E4A] shrink-0 mt-1" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-4">
+                <h3 className="font-serif font-bold text-[#0F172A] text-lg flex items-center gap-2">
+                  <XCircle className="w-5 h-5 text-[#64748B] shrink-0" />
+                  <span>Who Should Skip It</span>
+                </h3>
+                <ul className="space-y-3 text-sm text-[#475569] leading-relaxed">
+                  {reviewContent.whoShouldSkip.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <XCircle className="w-4 h-4 text-[#64748B] shrink-0 mt-1" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Detailed Balance Check */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+              <div className="p-6 rounded-xl border border-[#E2E8F0] bg-white space-y-3">
+                <h3 className="text-xs uppercase tracking-wider font-bold text-[#0F6E4A]">
+                  Complete Pros Summary
+                </h3>
+                <ul className="space-y-2.5 text-sm text-[#334155] leading-relaxed">
+                  {reviewContent.pros.map((pro, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#0F6E4A] shrink-0 mt-1" />
+                      <span>{pro}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-3">
+                <h3 className="text-xs uppercase tracking-wider font-bold text-[#475569]">
+                  Complete Limitations Summary
+                </h3>
+                <ul className="space-y-2.5 text-sm text-[#475569] leading-relaxed">
+                  {reviewContent.cons.map((con, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <XCircle className="w-4 h-4 text-[#64748B] shrink-0 mt-1" />
+                      <span>{con}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* Clinical Ingredient & Dosage Breakdown */}
+          {ingredients.length > 0 && (
+            <section id="ingredients-dosage" className="scroll-mt-24 space-y-6">
+              <div className="border-b border-[#E2E8F0] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <span className="text-xs uppercase tracking-wider text-[#0F6E4A] font-semibold block mb-1">
+                    Active Formulation Audit
+                  </span>
+                  <h2 className="text-2xl font-serif font-bold text-[#0F172A] flex items-center gap-2">
+                    <FlaskConical className="w-5 h-5 text-[#0F6E4A] shrink-0" />
+                    <span>Clinical Ingredient &amp; Dosage Breakdown</span>
+                  </h2>
+                </div>
+                <span className="text-xs text-[#64748B] tabular-nums">
+                  {formatCountLabel(ingredients.length, 'Active Compound', 'Active Compounds')}
+                </span>
+              </div>
+
+              <div className="rounded-xl border border-[#E2E8F0] bg-white overflow-x-auto">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] text-xs uppercase tracking-wider">
+                    <tr>
+                      <th className="p-4 font-semibold">Active Ingredient</th>
+                      <th className="p-4 font-semibold">Label Dose</th>
+                      <th className="p-4 font-semibold">Clinical Benchmark</th>
+                      <th className="p-4 font-semibold">Evidence</th>
+                      <th className="p-4 font-semibold">Primary Physiological Role</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0] text-[#334155]">
+                    {ingredients.map((ing, idx) => (
+                      <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFC]/60'}>
+                        <td className="p-4 font-semibold text-[#0F172A]">{ing.name}</td>
+                        <td className="p-4 font-medium tabular-nums">{ing.amountPerServing}</td>
+                        <td className="p-4 text-[#64748B] tabular-nums">{ing.clinicalStandardDose}</td>
+                        <td className="p-4">
+                          <EvidenceBadge grade={ing.evidenceGrade} size="sm" showLabel={false} />
+                        </td>
+                        <td className="p-4 text-[#475569] leading-relaxed">{ing.purpose}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* Performance & Physiological Timeline */}
+          <section id="clinical-timeline" className="scroll-mt-24 space-y-6">
+            <div className="border-b border-[#E2E8F0] pb-3">
+              <span className="text-xs uppercase tracking-wider text-[#0F6E4A] font-semibold block mb-1">
+                Clinical Practice Timeline
+              </span>
+              <h2 className="text-2xl font-serif font-bold text-[#0F172A]">
+                Performance and Real-World Physiological Response
+              </h2>
+            </div>
+
+            <div className="space-y-5">
+              {reviewContent.performanceSubsections.map((sec, idx) => (
+                <div key={idx} className="p-6 rounded-xl border border-[#E2E8F0] bg-white space-y-3">
+                  <h3 className="text-lg font-serif font-bold text-[#0F172A]">
+                    {sec.title}
+                  </h3>
+                  <p className="text-[#334155] text-sm sm:text-base leading-relaxed">
+                    {sec.content}
+                  </p>
+                  <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3.5 text-xs sm:text-sm text-[#334155]">
+                    <strong className="text-[#0F6E4A] font-semibold block mb-1">
+                      Clinical Observation
+                    </strong>
+                    {sec.takeaway}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Manufacturing Quality & Refund Guarantee */}
+          <section id="quality-guarantee" className="scroll-mt-24 space-y-6">
+            <div className="border-b border-[#E2E8F0] pb-3">
+              <span className="text-xs uppercase tracking-wider text-[#0F6E4A] font-semibold block mb-1">
+                Formulation Integrity &amp; Protection
+              </span>
+              <h2 className="text-2xl font-serif font-bold text-[#0F172A]">
+                Manufacturing Standards, Purity &amp; Refund Guarantee
+              </h2>
+            </div>
+
+            <div className="p-6 rounded-xl border border-[#E2E8F0] bg-white space-y-5 text-sm sm:text-base text-[#334155] leading-relaxed">
+              <p>{reviewContent.buildQualityText}</p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-2 border-t border-[#E2E8F0]">
+                <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+                  <span className="text-[#64748B] block text-[11px] mb-0.5">Facility</span>
+                  <strong className="text-[#0F172A]">US cGMP &amp; FDA Reg.</strong>
+                </div>
+                <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+                  <span className="text-[#64748B] block text-[11px] mb-0.5">Purity</span>
+                  <strong className="text-[#0F172A]">Non-GMO Verified</strong>
+                </div>
+                <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+                  <span className="text-[#64748B] block text-[11px] mb-0.5">Allergens</span>
+                  <strong className="text-[#0F172A]">Gluten-Free</strong>
+                </div>
+                <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+                  <span className="text-[#64748B] block text-[11px] mb-0.5">Stimulants</span>
+                  <strong className="text-[#0F6E4A]">0 mg Added Caffeine</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-xl border border-emerald-200 bg-[#F0FDF4]/60 space-y-2.5 text-sm text-[#334155] leading-relaxed">
+              <div className="flex items-center gap-2 text-[#0F172A] font-serif font-bold text-base">
+                <ShieldCheck className="w-5 h-5 text-[#0F6E4A] shrink-0" />
+                <span>
+                  {product.guaranteeDays}-Day Unconditional Money-Back Guarantee
+                </span>
+              </div>
+              <p>{reviewContent.warrantyText}</p>
+            </div>
+          </section>
+
+          {/* Competitor Comparison */}
+          <section id="comparison" className="scroll-mt-24 space-y-6">
+            <div className="border-b border-[#E2E8F0] pb-3">
+              <span className="text-xs uppercase tracking-wider text-[#0F6E4A] font-semibold block mb-1">
+                Market Benchmarking
+              </span>
+              <h2 className="text-2xl font-serif font-bold text-[#0F172A]">
+                How {product.name} Compares to Market Alternatives
+              </h2>
+            </div>
+
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] text-xs uppercase tracking-wider">
+                  <tr>
+                    <th className="p-4 font-semibold">Option</th>
+                    <th className="p-4 font-semibold">Typical Price</th>
+                    <th className="p-4 font-semibold">Best For</th>
+                    <th className="p-4 font-semibold">Main Strength</th>
+                    <th className="p-4 font-semibold">Main Weakness</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0] text-[#334155]">
+                  {reviewContent.competitors.map((comp, idx) => (
+                    <tr key={idx} className={idx === 0 ? 'bg-[#F0FDF4]/50 font-medium' : ''}>
+                      <td className="p-4 font-semibold text-[#0F172A]">
+                        <span className="inline-flex items-center gap-1.5">
+                          {idx === 0 && <Award className="w-4 h-4 text-[#0F6E4A] shrink-0" />}
+                          <span>{comp.name}</span>
+                        </span>
+                      </td>
+                      <td className="p-4 tabular-nums whitespace-nowrap">{comp.price}</td>
+                      <td className="p-4">{comp.bestFor}</td>
+                      <td className="p-4 text-[#0F6E4A] font-medium">{comp.strength}</td>
+                      <td className="p-4 text-[#64748B]">{comp.weakness}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Technical Specifications */}
+          <section id="specifications" className="scroll-mt-24 space-y-6">
+            <div className="border-b border-[#E2E8F0] pb-3">
+              <span className="text-xs uppercase tracking-wider text-[#0F6E4A] font-semibold block mb-1">
+                Technical Baseline
+              </span>
+              <h2 className="text-2xl font-serif font-bold text-[#0F172A]">
+                Product Specifications (US Standard Units)
+              </h2>
+            </div>
+
+            <div className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <tbody className="divide-y divide-[#E2E8F0]">
+                  {reviewContent.specs.map((row, idx) => (
+                    <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFC]'}>
+                      <td className="p-4 font-semibold text-[#0F172A] w-2/5 sm:w-1/3">
+                        {row.spec}
+                      </td>
+                      <td className="p-4 text-[#475569]">{row.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Final Editorial Verdict */}
+          <section
+            id="final-verdict"
+            className="scroll-mt-24 rounded-xl bg-[#0F172A] text-slate-100 p-6 sm:p-10 space-y-6"
+          >
+            <div className="space-y-2">
+              <span className="text-xs uppercase tracking-wider text-emerald-400 font-semibold block">
+                Final Editorial Verdict
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                Final Recommendation on {product.name}
+              </h2>
+            </div>
+
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              {reviewContent.finalVerdictText}
+            </p>
+
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-800">
+              <div className="text-xs text-slate-400 tabular-nums">
+                Backed by {product.guaranteeDays}-Day Money-Back Guarantee · Official Merchant Link
+              </div>
+              <a
+                href={affiliateLink}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0F6E4A] hover:bg-[#15803D] text-white font-semibold text-xs sm:text-sm rounded-lg transition-[transform,background-color] duration-150 ease-out active:scale-[0.97] text-center"
+              >
+                <span>{reviewContent.cta4Text}</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </section>
+
+          {/* FAQ Accordion */}
+          <section id="faq" className="scroll-mt-24 space-y-6">
+            <div className="border-b border-[#E2E8F0] pb-3">
+              <span className="text-xs uppercase tracking-wider text-[#0F6E4A] font-semibold block mb-1">
+                Reader Questions
+              </span>
+              <h2 className="text-2xl font-serif font-bold text-[#0F172A]">
+                Frequently Asked Questions
+              </h2>
+            </div>
+
+            <div className="space-y-3">
+              {reviewContent.faqs.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleFaq(idx)}
+                      className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-serif font-bold text-[#0F172A] hover:text-[#0F6E4A] text-sm sm:text-base cursor-pointer transition-colors"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <HelpCircle className="w-4 h-4 text-[#0F6E4A] shrink-0" />
+                        <span>{faq.q}</span>
+                      </span>
+                      {isOpen ? (
+                        <ChevronUp className="w-4 h-4 text-[#64748B] shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 text-[#64748B] shrink-0" />
+                      )}
+                    </button>
+
+                    {isOpen && (
+                      <div className="px-5 pb-5 pt-2 text-sm text-[#475569] leading-relaxed border-t border-[#E2E8F0] bg-[#F8FAFC] origin-top animate-disclosure-in">
+                        <p>{faq.a}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Peer-Reviewed Citations */}
+          <section id="citations" className="scroll-mt-24 space-y-4 pt-4 border-t border-[#E2E8F0]">
+            <div className="flex items-center justify-between">
+              <span className="text-xs uppercase tracking-wider text-[#475569] font-semibold flex items-center gap-1.5">
+                <FileText className="w-4 h-4 text-[#0F6E4A]" />
+                <span>Peer-Reviewed Clinical Literature &amp; Evidence</span>
+              </span>
+              <span className="text-xs text-[#64748B]">PubMed Indexed</span>
+            </div>
+
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-4 text-xs text-[#475569]">
+              {reviewContent.citations.map((cit, idx) => (
+                <div
+                  key={idx}
+                  className={idx > 0 ? 'space-y-1 pt-3 border-t border-[#E2E8F0]' : 'space-y-1'}
+                >
+                  <p className="font-semibold text-[#0F172A] tabular-nums">
+                    {idx + 1}. {cit.authorYear}
+                  </p>
+                  <p className="italic text-[#475569]">{cit.citationText}</p>
+                  <a
+                    href={cit.url}
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                    className="text-[#0F6E4A] font-semibold hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>View PubMed Record (PMID: {cit.pmid})</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Related Evidence Network */}
+          <section className="pt-8 border-t border-[#E2E8F0] space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <h2 className="text-xl font-serif font-bold text-[#0F172A]">
+                Related Clinical Research &amp; Tools
+              </h2>
+              <span className="text-xs text-[#64748B]">77 Reviews Evidence Network</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div className="p-5 rounded-xl border border-[#E2E8F0] bg-white space-y-2">
+                <span className="uppercase tracking-wider text-[#0F6E4A] font-semibold block">
+                  Clinical Dosing
+                </span>
+                <strong className="text-sm font-serif font-bold text-[#0F172A] block">
+                  Active Ingredient Database
+                </strong>
+                <p className="text-[#475569] leading-relaxed">
+                  Review human clinical trial thresholds for {product.name}&apos;s active compounds.
+                </p>
+                <a
+                  href="/ingredients"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/ingredients');
+                  }}
+                  className="text-[#0F6E4A] font-semibold hover:underline inline-block pt-1"
+                >
+                  Explore Ingredients Index →
+                </a>
+              </div>
+
+              <div className="p-5 rounded-xl border border-[#E2E8F0] bg-white space-y-2">
+                <span className="uppercase tracking-wider text-[#0F6E4A] font-semibold block">
+                  Market Benchmarking
+                </span>
+                <strong className="text-sm font-serif font-bold text-[#0F172A] block">
+                  Head-to-Head Comparison Matrix
+                </strong>
+                <p className="text-[#475569] leading-relaxed">
+                  Compare formulas side by side on daily cost, evidence grade, and refund terms.
+                </p>
+                <a
+                  href="/comparisons"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/comparisons');
+                  }}
+                  className="text-[#0F6E4A] font-semibold hover:underline inline-block pt-1"
+                >
+                  Open Comparison Matrix →
+                </a>
+              </div>
+
+              <div className="p-5 rounded-xl border border-[#E2E8F0] bg-white space-y-2">
+                <span className="uppercase tracking-wider text-[#0F6E4A] font-semibold block">
+                  Editorial Trust
+                </span>
+                <strong className="text-sm font-serif font-bold text-[#0F172A] block">
+                  Clinical Review Standards
+                </strong>
+                <p className="text-[#475569] leading-relaxed">
+                  See how our medical review board audits randomized controlled trials and labels.
+                </p>
+                <a
+                  href="/methodology"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/methodology');
+                  }}
+                  className="text-[#0F6E4A] font-semibold hover:underline inline-block pt-1"
+                >
+                  Read Review Methodology →
                 </a>
               </div>
             </div>
-          ))}
+          </section>
+
+          <AffiliateDisclosureBanner className="mt-4" />
         </div>
 
-        {/* CTA 2 (End of Value for Money Section) */}
-        <div className="p-4 bg-stone-100/70 border border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-stone-700">
-            <strong>Transparent Purchasing:</strong> No hidden subscriptions, recurring monthly rebills, or cancellation hurdles.
-          </div>
-          <a
-            href={affiliateLink}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="w-full sm:w-auto px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs tracking-wide transition-colors inline-flex items-center justify-center gap-1.5 shrink-0"
-          >
-            <span>{reviewContent.cta2Text}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.5 PARA QUEM É E PARA QUEM NÃO É (WHO IT'S FOR / SKIP IT) */}
-      {/* ========================================================= */}
-      <section className="space-y-6">
-        <div className="border-b border-stone-200 pb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-semibold block">
-            Candidate Matching
-          </span>
-          <h2 className="text-2xl font-serif font-bold text-stone-900">
-            Who It's For & Who Should Skip It
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Who It's For */}
-          <div className="p-6 border border-stone-200 bg-white space-y-4">
-            <h3 className="font-serif font-bold text-stone-900 text-lg flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
-              <span>Recommended For:</span>
-            </h3>
-            <ul className="space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
-              {reviewContent.whoItsFor.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <span className="text-emerald-800 font-bold mt-0.5">✓</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Who Should Skip It */}
-          <div className="p-6 border border-stone-200 bg-stone-50/70 space-y-4">
-            <h3 className="font-serif font-bold text-stone-900 text-lg flex items-center gap-2">
-              <XCircle className="w-5 h-5 text-stone-500 shrink-0" />
-              <span>Who Should Skip It:</span>
-            </h3>
-            <ul className="space-y-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
-              {reviewContent.whoShouldSkip.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <span className="text-stone-400 font-bold mt-0.5">✕</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.6 PRÓS E CONTRAS (PROS AND CONS) - WITH CTA 3 */}
-      {/* ========================================================= */}
-      <section className="space-y-6">
-        <div className="border-b border-stone-200 pb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-semibold block">
-            Objective Balance
-          </span>
-          <h2 className="text-2xl font-serif font-bold text-stone-900">
-            Pros and Cons of {product.name}
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 border-l-4 border-l-emerald-700 border border-stone-200 bg-white space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider font-bold text-emerald-900">
-              Verified Advantages (Pros)
-            </h3>
-            <ul className="space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
-              {reviewContent.pros.map((pro, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                  <span>{pro}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="p-6 border-l-4 border-l-stone-400 border border-stone-200 bg-white space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider font-bold text-stone-700">
-              Documented Limitations (Cons)
-            </h3>
-            <ul className="space-y-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
-              {reviewContent.cons.map((con, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="text-stone-400 font-bold text-xs shrink-0 mt-0.5">✕</span>
-                  <span>{con}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* CTA 3 (After Pros & Cons) */}
-        <div className="pt-2 flex justify-center">
-          <a
-            href={affiliateLink}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="w-full sm:w-auto px-8 py-3 bg-stone-900 hover:bg-stone-800 text-white font-semibold text-xs tracking-wide transition-colors inline-flex items-center justify-center gap-2 shadow-xs"
-          >
-            <span>{reviewContent.cta3Text}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.7 DESEMPENHO E USO REAL (PERFORMANCE & REAL-WORLD USE) */}
-      {/* ========================================================= */}
-      <section className="space-y-6">
-        <div className="border-b border-stone-200 pb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-semibold block">
-            Clinical In-Practice Timeline
-          </span>
-          <h2 className="text-2xl font-serif font-bold text-stone-900">
-            Performance and Real-World Physiological Response
-          </h2>
-        </div>
-
-        <div className="space-y-6">
-          {reviewContent.performanceSubsections.map((sec, idx) => (
-            <div key={idx} className="p-5 border border-stone-200 bg-white space-y-3">
-              <h3 className="text-lg font-serif font-bold text-stone-900">
-                {sec.title}
-              </h3>
-              <p className="text-stone-700 text-sm sm:text-base leading-relaxed">
-                {sec.content}
-              </p>
-              <div className="bg-stone-50 border-l-2 border-emerald-700 p-3 text-xs text-stone-700">
-                <strong className="text-stone-900 block font-mono text-[11px] mb-0.5">
-                  Clinical Observation:
-                </strong>
-                {sec.takeaway}
+        {/* STICKY SIDEBAR (~33% on Desktop) */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          {/* Sticky Product Mini-Card */}
+          <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs space-y-4">
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] p-1.5 flex items-center justify-center shrink-0">
+                <img
+                  src={productImgSrc}
+                  alt={product.name}
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="max-h-full w-auto object-contain"
+                />
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-[#0F6E4A] block">
+                  {product.brand}
+                </span>
+                <h3 className="text-sm font-serif font-bold text-[#0F172A] leading-snug line-clamp-2">
+                  {product.name}
+                </h3>
               </div>
             </div>
-          ))}
 
-          {/* Photo Suggestion Marker */}
-          <div className="border-2 border-dashed border-stone-300 bg-stone-50/50 p-4 flex items-center gap-3 text-stone-500 text-xs font-mono">
-            <Camera className="w-4 h-4 text-stone-400 shrink-0" />
-            <span>{reviewContent.photoPlaceholder}</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.8 DURABILIDADE E QUALIDADE DE CONSTRUÇÃO (BUILD QUALITY) */}
-      {/* ========================================================= */}
-      <section className="space-y-4">
-        <div className="border-b border-stone-200 pb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-semibold block">
-            Formulation Integrity
-          </span>
-          <h2 className="text-2xl font-serif font-bold text-stone-900">
-            Manufacturing Standards, Purity & Packaging Quality
-          </h2>
-        </div>
-
-        <div className="p-6 border border-stone-200 bg-white space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
-          <p>{reviewContent.buildQualityText}</p>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono pt-2 border-t border-stone-100">
-            <div className="p-2.5 bg-stone-50 border border-stone-200 text-center">
-              <span className="text-stone-400 block text-[10px]">FACILITY</span>
-              <strong className="text-stone-800">cGMP & FDA Reg.</strong>
+            <div className="flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs">
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#0F172A] tabular-nums">
+                <Star className="w-4 h-4 fill-[#D97706] text-[#D97706]" />
+                {product.rating.overall.toFixed(1)} / 10
+              </span>
+              <span className="font-semibold text-[#0F6E4A] tabular-nums">
+                From ${product.price.toFixed(2)} · {product.guaranteeDays}-Day Guarantee
+              </span>
             </div>
-            <div className="p-2.5 bg-stone-50 border border-stone-200 text-center">
-              <span className="text-stone-400 block text-[10px]">PURITY</span>
-              <strong className="text-stone-800">Non-GMO Verified</strong>
-            </div>
-            <div className="p-2.5 bg-stone-50 border border-stone-200 text-center">
-              <span className="text-stone-400 block text-[10px]">ALLERGENS</span>
-              <strong className="text-stone-800">Gluten-Free</strong>
-            </div>
-            <div className="p-2.5 bg-stone-50 border border-stone-200 text-center">
-              <span className="text-stone-400 block text-[10px]">STIMULANTS</span>
-              <strong className="text-emerald-800">0 mg Caffeine</strong>
-            </div>
+
+            <a
+              href={affiliateLink}
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              className="w-full py-3 px-4 bg-[#0F6E4A] hover:bg-[#0B563A] text-white font-semibold text-xs rounded-lg transition-[transform,background-color] duration-150 ease-out active:scale-[0.97] inline-flex items-center justify-center gap-2 text-center"
+            >
+              <span>Check Official Website Availability</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
-        </div>
-      </section>
 
-      {/* ========================================================= */}
-      {/* 4.9 GARANTIA, DEVOLUÇÃO E SUPORTE (WARRANTY & RETURNS) */}
-      {/* ========================================================= */}
-      <section className="space-y-4">
-        <div className="border-b border-stone-200 pb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-semibold block">
-            Consumer Protection
-          </span>
-          <h2 className="text-2xl font-serif font-bold text-stone-900">
-            60-Day Guarantee, Returns & Customer Support
-          </h2>
-        </div>
-
-        <div className="p-6 border border-emerald-900/20 bg-emerald-50/20 space-y-3 text-sm text-stone-700 leading-relaxed">
-          <div className="flex items-center gap-2 text-emerald-900 font-serif font-bold text-base">
-            <ShieldCheck className="w-5 h-5 text-emerald-800" />
-            <span>ClickBank Unconditional 60-Day Money-Back Guarantee</span>
-          </div>
-          <p>{reviewContent.warrantyText}</p>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.10 COMPARAÇÃO COM ALTERNATIVAS (HOW IT COMPARES) */}
-      {/* ========================================================= */}
-      <section className="space-y-6">
-        <div className="border-b border-stone-200 pb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-semibold block">
-            Market Comparison
-          </span>
-          <h2 className="text-2xl font-serif font-bold text-stone-900">
-            How {product.name} Compares to Common Market Alternatives
-          </h2>
-        </div>
-
-        <div className="overflow-x-auto border border-stone-200 bg-white">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-stone-50 border-b border-stone-200 text-stone-700 font-mono text-[11px] uppercase">
-              <tr>
-                <th className="p-3.5 sm:p-4">Product Category</th>
-                <th className="p-3.5 sm:p-4">Typical Price</th>
-                <th className="p-3.5 sm:p-4">Best For</th>
-                <th className="p-3.5 sm:p-4">Main Strength</th>
-                <th className="p-3.5 sm:p-4">Main Weakness</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-200 text-stone-700">
-              {reviewContent.competitors.map((comp, idx) => (
-                <tr key={idx} className={idx === 0 ? 'bg-emerald-50/30 font-medium' : ''}>
-                  <td className="p-3.5 sm:p-4 font-bold text-stone-900 flex items-center gap-1.5">
-                    {idx === 0 && <Award className="w-4 h-4 text-emerald-800 shrink-0" />}
-                    <span>{comp.name}</span>
-                  </td>
-                  <td className="p-3.5 sm:p-4 font-mono">{comp.price}</td>
-                  <td className="p-3.5 sm:p-4">{comp.bestFor}</td>
-                  <td className="p-3.5 sm:p-4 text-emerald-900 font-medium">{comp.strength}</td>
-                  <td className="p-3.5 sm:p-4 text-stone-500">{comp.weakness}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.11 ESPECIFICAÇÕES TÉCNICAS (SPECS IN US UNITS) */}
-      {/* ========================================================= */}
-      <section className="space-y-6">
-        <div className="border-b border-stone-200 pb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-semibold block">
-            Technical Baseline
-          </span>
-          <h2 className="text-2xl font-serif font-bold text-stone-900">
-            Product Specifications (US Standard Units)
-          </h2>
-        </div>
-
-        <div className="border border-stone-200 bg-white overflow-hidden">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <tbody className="divide-y divide-stone-100">
-              {reviewContent.specs.map((row, idx) => (
-                <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-stone-50/60'}>
-                  <td className="p-3.5 sm:p-4 font-mono font-semibold text-stone-800 w-1/3">
-                    {row.spec}
-                  </td>
-                  <td className="p-3.5 sm:p-4 text-stone-700">
-                    {row.value}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.12 VEREDITO FINAL (FINAL VERDICT) - WITH CTA 4 */}
-      {/* ========================================================= */}
-      <section className="border-2 border-emerald-900/30 bg-stone-900 text-stone-100 p-6 sm:p-10 space-y-6">
-        <div className="space-y-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold block">
-            Final Editorial Verdict
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
-            Final Recommendation on {product.name}
-          </h2>
-        </div>
-
-        <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-          {reviewContent.finalVerdictText}
-        </p>
-
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-stone-800">
-          <div className="text-xs font-mono text-stone-400">
-            Backed by 60-Day ClickBank 100% Guarantee · Official Merchant Link
-          </div>
-          <a
-            href={affiliateLink}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs tracking-wide transition-colors text-center"
+          {/* Sticky Table of Contents ("On This Page") */}
+          <nav
+            aria-label="On This Page"
+            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-3"
           >
-            <span>{reviewContent.cta4Text}</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.13 FREQUENTLY ASKED QUESTIONS (FAQ) */}
-      {/* ========================================================= */}
-      <section className="space-y-6 pt-2">
-        <div className="border-b border-stone-200 pb-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-semibold block">
-            Buyer Questions
-          </span>
-          <h2 className="text-2xl font-serif font-bold text-stone-900">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div className="space-y-3">
-          {reviewContent.faqs.map((faq, idx) => {
-            const isOpen = openFaqIndex === idx;
-            return (
-              <div
-                key={idx}
-                className="border border-stone-200 bg-white transition-all overflow-hidden"
-              >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-serif font-bold text-stone-900 hover:text-emerald-800 text-sm sm:text-base cursor-pointer"
-                >
-                  <span className="flex items-center gap-2">
-                    <HelpCircle className="w-4 h-4 text-emerald-700 shrink-0" />
-                    <span>{faq.q}</span>
-                  </span>
-                  {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-stone-400 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-stone-400 shrink-0" />
-                  )}
-                </button>
-
-                {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-100 bg-stone-50/50">
-                    <p>{faq.a}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.14 DOCUMENTED CLINICAL CITATIONS TABLE */}
-      {/* ========================================================= */}
-      <section className="space-y-4 pt-4 border-t border-stone-200">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500 font-semibold flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5 text-emerald-800" />
-            <span>Peer-Reviewed Clinical Literature & Evidence</span>
-          </span>
-          <span className="text-[11px] font-mono text-stone-400">PubMed Indexed</span>
-        </div>
-
-        <div className="border border-stone-200 bg-stone-50/50 p-4 space-y-3 text-xs text-stone-600">
-          {reviewContent.citations.map((cit, idx) => (
-            <div key={idx} className={idx > 0 ? 'space-y-1 pt-2 border-t border-stone-200' : 'space-y-1'}>
-              <p className="font-semibold text-stone-800">
-                {idx + 1}. {cit.authorYear}
-              </p>
-              <p className="italic text-stone-600">
-                {cit.citationText}
-              </p>
-              <a
-                href={cit.url}
-                target="_blank"
-                rel="nofollow noopener noreferrer"
-                className="text-emerald-800 hover:underline inline-flex items-center gap-1 font-mono text-[11px]"
-              >
-                <span>View PubMed Record (PMID: {cit.pmid})</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
+              <ListChecks className="w-4 h-4 text-[#0F6E4A]" />
+              <span>On This Page</span>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.14.5 RELATED CLINICAL RESEARCH & INTERNAL HYPERLINKS */}
-      {/* ========================================================= */}
-      <section className="pt-8 border-t border-stone-200 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-stone-200 pb-3">
-          <h2 className="text-xl font-serif font-bold text-stone-900">
-            Related Clinical Research &amp; Formulation Comparisons
-          </h2>
-          <span className="text-xs font-mono text-stone-500">
-            Internal Evidence Network
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="p-4 border border-stone-200 bg-white space-y-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-800 font-semibold block">
-              Clinical Dosing
-            </span>
-            <strong className="text-sm font-semibold text-stone-900 block">
-              Active Botanical Database
-            </strong>
-            <p className="text-stone-600 leading-relaxed">
-              Audit the peer-reviewed human trials and therapeutic dosage thresholds for {product.name}'s active compounds.
-            </p>
-            <a
-              href="/ingredients"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/ingredients');
-              }}
-              className="text-emerald-800 font-semibold hover:underline inline-block pt-1"
-            >
-              Explore Ingredients Index →
-            </a>
-          </div>
-
-          <div className="p-4 border border-stone-200 bg-white space-y-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-800 font-semibold block">
-              Market Benchmarking
-            </span>
-            <strong className="text-sm font-semibold text-stone-900 block">
-              Head-to-Head Comparison Matrix
-            </strong>
-            <p className="text-stone-600 leading-relaxed">
-              Compare {product.name} against leading alternatives on price per serving, clinical evidence grades, and refund guarantees.
-            </p>
-            <a
-              href="/comparisons"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/comparisons');
-              }}
-              className="text-emerald-800 font-semibold hover:underline inline-block pt-1"
-            >
-              Open Comparison Matrix →
-            </a>
-          </div>
-
-          <div className="p-4 border border-stone-200 bg-white space-y-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-800 font-semibold block">
-              Institutional Trust
-            </span>
-            <strong className="text-sm font-semibold text-stone-900 block">
-              Clinical Review Standards
-            </strong>
-            <p className="text-stone-600 leading-relaxed">
-              Learn how our medical board evaluates randomized controlled trials, Certificate of Analysis assays, and refund policies.
-            </p>
-            <a
-              href="/methodology"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/methodology');
-              }}
-              className="text-emerald-800 font-semibold hover:underline inline-block pt-1"
-            >
-              Read Review Methodology →
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 4.15 DISCREET COMMERCIAL AFFILIATE DISCLOSURE (BOTTOM OF PAGE) */}
-      {/* ========================================================= */}
-      <footer className="pt-6 border-t border-stone-200">
-        <AffiliateDisclosureBanner />
-      </footer>
+            <ul className="space-y-1.5 text-xs">
+              {tocSections.map((sec) => (
+                <li key={sec.id}>
+                  <a
+                    href={`#${sec.id}`}
+                    className="block py-1 px-2 rounded-md text-[#475569] hover:text-[#0F6E4A] hover:bg-white transition-colors"
+                  >
+                    {sec.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      </div>
     </article>
   );
 };

@@ -1,4 +1,8 @@
 import { Author, Reviewer } from '../types';
+import marcusPortrait from '../assets/images/author_marcus_vance_1795876669471.jpg';
+import elenaPortrait from '../assets/images/author_elena_rostova_1795876670408.jpg';
+import julianPortrait from '../assets/images/reviewer_julian_mercer_1795876670531.jpg';
+import sarahPortrait from '../assets/images/reviewer_sarah_jenkins_1795876670938.jpg';
 
 export const AUTHORS: Author[] = [
   {
@@ -7,8 +11,8 @@ export const AUTHORS: Author[] = [
     role: 'Senior Health & Fitness Editor',
     title: 'Exercise Physiologist & Science Writer',
     credentials: 'MS in Exercise Science (Penn State), NSCA Certified Strength & Conditioning Specialist',
-    bio: 'Marcus has covered human biomechanics, supplement clinical trials, and recovery technologies for over eight years. He specializes in deconstructing commercial marketing claims against published peer-reviewed human trials.',
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+    bio: 'Marcus has covered human biomechanics, supplement clinical trials, and recovery technologies for over eight years. He specializes in evaluating commercial marketing claims against published peer-reviewed human trials.',
+    avatarUrl: marcusPortrait,
     articlesCount: 42
   },
   {
@@ -18,7 +22,7 @@ export const AUTHORS: Author[] = [
     title: 'Nutritional Biochemist & Research Editor',
     credentials: 'PhD in Nutritional Biochemistry (Cornell University), Member of the American Society for Nutrition',
     bio: 'Dr. Rostova evaluates ingredient purity, bioavailability mechanisms, and synergistic interactions in dietary supplements. She previously served as an academic researcher investigating micronutrient transport mechanisms.',
-    avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
+    avatarUrl: elenaPortrait,
     articlesCount: 38
   }
 ];
@@ -33,7 +37,7 @@ export const REVIEWERS: Reviewer[] = [
     specialty: 'Cardiovascular Risk & Dietary Compound Safety',
     role: 'Medical Reviewer',
     bio: 'Dr. Mercer conducts clinical medical reviews for 77 Reviews content touching cardiovascular markers, metabolic health, and supplement contraindications. His reviews ensure zero unsubstantiated disease-treatment claims are published.',
-    avatarUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=300&q=80'
+    avatarUrl: julianPortrait
   },
   {
     id: 'rev-sarah-jenkins',
@@ -44,7 +48,7 @@ export const REVIEWERS: Reviewer[] = [
     specialty: 'Sports Supplement Safety & WADA/NSF Banned Substances',
     role: 'Registered Dietitian',
     bio: 'Sarah reviews supplement formulation records, third-party purity documentation, and electrolyte/macronutrient guides to ensure adherence to established dietary reference intakes and anti-doping standards.',
-    avatarUrl: 'https://images.unsplash.com/photo-1594824813590-4822295d9859?auto=format&fit=crop&w=300&q=80'
+    avatarUrl: sarahPortrait
   }
 ];
 

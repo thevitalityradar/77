@@ -340,7 +340,7 @@ export function SEOHead({ currentPath, article, product, categoryId, legalSlug }
     setMetaTag('meta[name="twitter:description"]', 'content', description);
     setMetaTag('meta[name="twitter:image"]', 'content', imageUrl);
     setMetaTag('meta[name="twitter:image:alt"]', 'content', title);
-    setMetaTag('meta[name="twitter:domain"]', 'content', '77-review.vercel.app');
+    setMetaTag('meta[name="twitter:domain"]', 'content', '77-reviews.vercel.app');
     setMetaTag('meta[name="twitter:url"]', 'content', canonicalUrl);
 
     // 6. Dynamic Page Schema JSON-LD Graph

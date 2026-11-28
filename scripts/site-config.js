@@ -3,7 +3,7 @@
  * Single source of truth for canonical production domain and branding.
  */
 
-export const SITE_URL = 'https://77-review.vercel.app';
+export const SITE_URL = 'https://77-reviews.vercel.app';
 export const SITE_NAME = '77 Reviews';
 export const SITE_LEGAL_ENTITY = '77 Reviews Editorial & Clinical Research Board';
 export const SITE_CONTACT_EMAIL = 'thevitalityradar@gmail.com';

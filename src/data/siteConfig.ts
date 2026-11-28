@@ -3,11 +3,11 @@ export const SITE_CONFIG = {
   tagline: 'Evidence-Aware Health, Fitness & Supplement Reviews',
   description:
     'Independent editorial publication delivering evidence-backed reviews, transparent comparisons, and scientific buying guides for health and fitness products.',
-  url: 'https://77-review.vercel.app',
+  url: 'https://77-reviews.vercel.app',
   primaryMarket: 'United States',
   contactEmail: 'thevitalityradar@gmail.com',
-  editorialDeskEmail: 'editorial@77review.com',
-  complianceDeskEmail: 'compliance@77review.com',
+  editorialDeskEmail: 'editorial@77reviews.com',
+  complianceDeskEmail: 'compliance@77reviews.com',
   establishedYear: 2026,
 
   // Editorial Governance & Compliance Policies

@@ -1,34 +1,68 @@
 /**
  * Build-Time Canonical Sitemap Generator for 77 Reviews
- * Strictly conforms to PRD Section 5 Requirement R1.3:
- * 1. Exactly 40 canonical URLs from single source of truth (CANONICAL_ROUTES).
- * 2. Absolute production URL in <loc>, no trailing slash except homepage '/'.
- * 3. Real ISO 8601 YYYY-MM-DD in <lastmod> derived from editorial metadata.
- * 4. Omit <changefreq> and <priority> (deprecated by modern search engines, eliminates signal noise).
- * 5. Synchronizes XML, TXT, and urllist formats.
+ * Generates sitemap.xml, sitemap_index.xml, sitemap.txt, and urllist.txt
+ * from the single source of truth (CANONICAL_ROUTES + SITE_URL).
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CANONICAL_ROUTES, getCanonicalUrl } from './routes-config.js';
+import { SITE_URL } from './site-config.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
 const DIST_DIR = path.resolve(__dirname, '../dist');
 
-export function generateSitemaps() {
-  console.log(`🗺️  Generating canonical sitemaps for ${CANONICAL_ROUTES.length} routes...`);
+const CURRENT_LASTMOD = '2026-11-28';
 
-  // Generate XML sitemap
-  const urlNodes = CANONICAL_ROUTES.map(route => {
+const SECONDARY_LEGAL_PATHS = new Set(['/corrections', '/contact', '/privacy', '/terms']);
+
+function getSitemapMetadata(route) {
+  switch (route.type) {
+    case 'home':
+      return { changefreq: 'daily', priority: '1.0' };
+    case 'review':
+      return { changefreq: 'weekly', priority: '0.9' };
+    case 'article':
+      return { changefreq: 'monthly', priority: '0.8' };
+    case 'category':
+    case 'tool':
+      return { changefreq: 'weekly', priority: '0.7' };
+    case 'legal':
+      return SECONDARY_LEGAL_PATHS.has(route.path)
+        ? { changefreq: 'monthly', priority: '0.5' }
+        : { changefreq: 'monthly', priority: '0.6' };
+    default:
+      return { changefreq: 'monthly', priority: '0.5' };
+  }
+}
+
+export function generateSitemaps() {
+  // Deduplicate routes just in case while preserving canonical order
+  const seen = new Set();
+  const validRoutes = CANONICAL_ROUTES.filter(route => {
     const loc = getCanonicalUrl(route.path);
-    return `  <url>
+    if (seen.has(loc)) return false;
+    seen.add(loc);
+    return true;
+  });
+
+  console.log(`🗺️  Generating canonical sitemaps for ${validRoutes.length} routes (${SITE_URL})...`);
+
+  const urlNodes = validRoutes
+    .map(route => {
+      const loc = getCanonicalUrl(route.path);
+      const { changefreq, priority } = getSitemapMetadata(route);
+      return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${route.lastmod}</lastmod>
+    <lastmod>${CURRENT_LASTMOD}</lastmod>
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
   </url>`;
-  }).join('\n');
+    })
+    .join('\n');
 
   const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -36,10 +70,17 @@ ${urlNodes}
 </urlset>
 `;
 
-  // Generate plain text sitemap.txt
-  const txtContent = CANONICAL_ROUTES.map(r => getCanonicalUrl(r.path)).join('\n') + '\n';
+  const sitemapIndexContent = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${SITE_URL}/sitemap.xml</loc>
+    <lastmod>${CURRENT_LASTMOD}</lastmod>
+  </sitemap>
+</sitemapindex>
+`;
 
-  // Target directories to update
+  const txtContent = validRoutes.map(r => getCanonicalUrl(r.path)).join('\n') + '\n';
+
   const dirs = [PUBLIC_DIR];
   if (fs.existsSync(DIST_DIR)) {
     dirs.push(DIST_DIR);
@@ -49,15 +90,15 @@ ${urlNodes}
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
     fs.writeFileSync(path.join(dir, 'sitemap.xml'), xmlContent, 'utf8');
+    fs.writeFileSync(path.join(dir, 'sitemap_index.xml'), sitemapIndexContent, 'utf8');
     fs.writeFileSync(path.join(dir, 'sitemap.txt'), txtContent, 'utf8');
     fs.writeFileSync(path.join(dir, 'urllist.txt'), txtContent, 'utf8');
   }
 
-  console.log(`  ✓ Written sitemap.xml (40 URLs, clean without changefreq/priority)`);
-  console.log(`  ✓ Written sitemap.txt and urllist.txt`);
+  console.log(`  ✓ Written sitemap.xml (${validRoutes.length} URLs, lastmod ${CURRENT_LASTMOD})`);
+  console.log(`  ✓ Written sitemap_index.xml, sitemap.txt, and urllist.txt`);
 }
 
-// Allow standalone execution
 if (process.argv[1] === __filename) {
   generateSitemaps();
 }
